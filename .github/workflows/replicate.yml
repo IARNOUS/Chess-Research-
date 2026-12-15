@@ -1,0 +1,64 @@
+name: Chess replication
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/replicate.yml'
+  workflow_dispatch:
+    inputs:
+      month:
+        description: Lichess archive month (YYYY-MM)
+        default: '2026-11'
+        required: true
+      expected_sha256:
+        description: Optional independently verified SHA-256
+        required: false
+permissions:
+  contents: read
+concurrency:
+  group: chess-replication
+  cancel-in-progress: false
+jobs:
+  replication:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Dependencies
+        run: |
+          python -m pip install -r requirements.txt
+          sudo apt-get update -qq
+          sudo apt-get install -y zstd
+      - name: Synthetic parser and audit tests
+        run: |
+          mkdir -p build out/smoke
+          g++ -std=c++17 -O3 -Wall -Wextra src/parse.cpp -o build/parse
+          build/parse out/smoke < tests/smoke.pgn
+          python tests/check.py out/smoke
+          python src/audit.py out/smoke
+          python src/theory.py out/smoke
+          python src/analyze.py out/smoke
+          rm out/smoke/audit.pgn out/smoke/audit.tsv
+      - name: Full archive replication
+        env:
+          MONTH: ${{ inputs.month || '2026-11' }}
+          EXPECTED_SHA256: ${{ inputs.expected_sha256 || '' }}
+        run: bash scripts/run.sh "$MONTH" out
+      - name: Upload aggregate results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: replication-${{ github.run_id }}
+          path: |
+            out/*.csv
+            out/*.json
+            out/*.png
+            out/tags.tsv
+            out/*.txt
+            out/stream.sha256
+            out/smoke/audit_result.txt
+          retention-days: 30
+          if-no-files-found: warn
