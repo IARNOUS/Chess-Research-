@@ -51,6 +51,7 @@ struct Game{
  bool allowed()const{return lower(term)=="normal"||lower(term)=="time forfeit";}
 };
 int main(int argc,char**argv){
+ ios::sync_with_stdio(false);cin.tie(nullptr);
  string out=argc>1?argv[1]:"out";
  ofstream sample(out+"/audit.pgn"),audit(out+"/audit.tsv");
  if(!sample||!audit)throw runtime_error("output directory missing");
