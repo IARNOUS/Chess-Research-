@@ -57,3 +57,9 @@ implementation detail. First-pass parser and analysis require tests,
 full dataset execution and comparison. Source bibliographic details and
 permission to redistribute the manuscript are not established, so the
 PDF is not included; cite the source explicitly in any public paper.
+
+## Replication execution and second-stage fits
+
+Run 49635777709: synthetic parser and independent parser comparison passed; full archive processing in progress at last inspection. No real-data counts yet. See https://github.com/IARNOUS/Chess-Research-/actions/runs/49635777709.
+
+Added src/fit_replication.py, tests/test_fit.py and the artifact-driven statistical fit workflow. Derived exact variance, implemented joint mean/variance fitting, shared outcome edge estimation, 1000 multinomial bin replicates, 200 refits, spectral shape predictions and color-adjusted upset tests. See docs/FIT_METHODS.md. These implementations still require successful execution and numerical comparison. The second workflow is configured to run after a successful source run without downloading the raw archive again.
