@@ -1,0 +1,60 @@
+name: Checkpointed chess replication
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/checkpoint.yml','src/checkpoint.py','scripts/run_checkpointed.sh','tests/test_checkpoint.py']
+  workflow_dispatch:
+    inputs:
+      month:
+        description: Archive month (YYYY-MM)
+        default: '2026-11'
+        required: true
+      expected_sha256:
+        description: Optional independently verified archive SHA-256
+        required: false
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - run: mkdir -p build && g++ -std=c++17 -O3 src/parse.cpp -o build/parse
+      - run: python tests/test_checkpoint.py
+  extract:
+    if: github.event_name == 'workflow_dispatch'
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    permissions:
+      contents: write
+    concurrency:
+      group: checkpoint-${{ inputs.month }}
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - run: sudo apt-get update -qq && sudo apt-get install -y zstd
+      - name: Extract or resume checkpointed archive
+        env:
+          MONTH: ${{ inputs.month }}
+          EXPECTED_SHA256: ${{ inputs.expected_sha256 }}
+        run: bash scripts/run_checkpointed.sh "$MONTH"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: replication-${{ github.run_id }}
+          path: |
+            out/*.csv
+            out/*.json
+            out/*.png
+            out/*.txt
+            out/tags.tsv
+            out/stream.sha256
+          retention-days: 30
