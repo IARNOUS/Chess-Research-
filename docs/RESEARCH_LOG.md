@@ -75,3 +75,7 @@ The coupling synthetic tests passed (49637912782). Full archive run still active
 ## Literature and novelty audit
 
 See docs/LITERATURE_NOVELTY.md for references and revised claims. Fudenberg et al. (2020) already establish the moving-boundary log-odds relation; Lindqvist (2022/2023) covers competing-risk phase-type models; Ratcliff and Rouder (1998) establish heterogeneous diffusion explanations of fast and slow errors. Our derivations are independent checks/applications, not priority claims. Chess-specific recent precedents include Chacoma & Billoni (2025), Barthelemy (2025), Samara (2026) and Zhou et al. (2026). Proposed next theoretical test: shared-boundary cross-gap geometric-mean density identity, with continuous-time binning and selection caveats. Prioritize empirical validation across termination types, months, time controls and move-level states.
+
+## Agreed scope and stopping criterion
+
+At most one billion distinct raw games, or fewer if we obtain a meaningful, independently validated structural result. November is replication/discovery; future datasets are used for locked quantitative predictions, not merely pooled fitting. Reserve untouched confirmatory datasets after model revisions; use retrospective transfer language for earlier months. See docs/MULTI_MONTH_DESIGN.md for proposed operational criteria, provenance and safeguards against repeated-testing bias. November archive job still active at inspection; no additional archive jobs launched yet.
