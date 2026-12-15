@@ -1,0 +1,60 @@
+name: Random stage model
+on:
+  workflow_run:
+    workflows: ["Chess replication"]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: Successful source replication run ID
+        required: true
+        default: '49635777709'
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/stage.yml'
+      - 'src/stage_model.py'
+      - 'tests/test_stage.py'
+permissions:
+  actions: read
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - run: python tests/test_stage.py
+  analyze:
+    needs: test
+    if: github.event_name == 'workflow_dispatch' || (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_repository.full_name == github.repository)
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - uses: actions/download-artifact@v4
+        with:
+          name: replication-${{ github.event.workflow_run.id || inputs.run_id }}
+          run-id: ${{ github.event.workflow_run.id || inputs.run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: input
+      - run: |
+          grep -q 'Parser audit passed: 20000 games' input/audit_result.txt
+          mkdir -p results
+          cp input/commit.txt results/source_commit.txt
+          cp input/stream.sha256 results/source_digest.txt
+          git rev-parse HEAD > results/analysis_commit.txt
+          python src/stage_model.py input results
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stage-model-${{ github.run_id }}
+          path: results/
+          retention-days: 30
