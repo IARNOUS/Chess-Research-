@@ -1,0 +1,59 @@
+# Research log
+
+## 2026-12-15 — Project initialization
+
+Objective A: independent reproduction of the supplied chess first-passage manuscript.
+Objective B: identify and test a more predictive stochastic model.
+Objective C: publish an original, properly attributed extension (or a collaborative revision with the source author's agreement).
+
+### Source benchmarks (not our empirical results)
+November 2026 rated standard Lichess data; sequential selection totals:
+95,146,393 all; 94,617,991 no bots; 86,912,017 no tournaments;
+86,525,996 normal/time-forfeit endings; 15,277,614 180+0;
+11,196,293 on-board; 10,684,588 decisive; 10,661,862 |gap|<400;
+10,357,554 in 50-rating/gap bins with >=2400 games.
+Reported near-equal-strength skewness 0.82, excess kurtosis 0.98,
+L-skewness 0.140, L-kurtosis 0.150.
+Reported sign reversal in color-adjusted upset duration and weak dependence of length on gap.
+
+### Independent analytic check
+With dX=v dt+sigma dW, boundaries +/-a, starting at zero,
+tau=a^2/sigma^2 and Pe=va/sigma^2.
+Solve (sigma^2/2)u''+v u'-su=0 with u(+/-a)=1.
+u(0,s)=cosh(Pe)/cosh(sqrt(Pe^2+2s tau)).
+At Pe=0 the cumulant generating function is -log cos(sqrt(2s tau)).
+Cumulants: tau, (2/3)tau^2, (16/15)tau^3, (272/105)tau^4.
+Consequently CV(T)=sqrt(2/3), skewness=4sqrt(6)/5,
+excess kurtosis=204/35. A deterministic opening shift cannot alter
+standardized central moments or L-moment ratios.
+The equal-boundary conditional exit time laws coincide: the drifted
+exit densities are the zero-drift exit densities times
+exp(+/-va/sigma^2-v^2 t/(2 sigma^2)); their normalized shapes coincide.
+These are analytic reproductions, not new results.
+
+### Extension hypotheses (untested)
+1. Test actual standardized distribution collapse, not just moment invariance.
+2. Competing hazards: h_W=h*q, h_B=h*(1-q), allowing total termination
+   intensity and outcome selection to respond differently to rating gap.
+   For favorite win indicator I and p=P(I=1),
+   E[T|I=1]-E[T|I=0]=Cov(T,I)/(p(1-p)).
+   Test a rating-dependent duration/outcome coupling, controlling color.
+3. Compare shifted gamma/phase-type models, moving boundaries, jump diffusion
+   and state-dependent models. Use engine-evaluated trajectories, material,
+   clocks and opening features to distinguish mechanisms.
+4. Treat timeouts and draws as competing events, not automatically
+   noninformative censoring. Validate on other months/time controls.
+5. Check calibration, held-out log likelihood, tail residuals and
+   player-cluster uncertainty; do not infer a physical phase or universality
+   class from a fitted time shift or constant skewness alone.
+
+### Reproducibility caveats
+Tournament filtering is initially any Event containing 'tournament',
+'arena' or 'swiss' (case insensitive); bot titles BOT; normal and time
+forfeit endings retained. Audit observed tags and counts before claiming
+exact equivalence. Equal-strength means strict |gap|<50, gap range strict
+|gap|<400; half-open bins. Source manuscript does not specify every
+implementation detail. First-pass parser and analysis require tests,
+full dataset execution and comparison. Source bibliographic details and
+permission to redistribute the manuscript are not established, so the
+PDF is not included; cite the source explicitly in any public paper.

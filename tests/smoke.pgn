@@ -1,0 +1,56 @@
+[Event "Rated Blitz game"]
+[Site "https://lichess.org/example1"]
+[Date "2026.11.01"]
+[Round "-"]
+[White "SyntheticWhite"]
+[Black "SyntheticBlack"]
+[Result "1-0"]
+[WhiteElo "1800"]
+[BlackElo "1820"]
+[TimeControl "180+0"]
+[Termination "Normal"]
+
+1. e4 { [%clk 0:03:00] } e5 2. Bc4 Nc6 3. Qh5 Nf6 4. Qxf7# 1-0
+
+[Event "Rated Blitz tournament"]
+[Site "https://lichess.org/example2"]
+[Date "2026.11.01"]
+[Round "-"]
+[White "SyntheticWhite"]
+[Black "SyntheticBlack"]
+[Result "0-1"]
+[WhiteElo "1800"]
+[BlackElo "1810"]
+[TimeControl "180+0"]
+[Termination "Time forfeit"]
+
+1. d4 d5 0-1
+
+[Event "Rated Blitz game"]
+[Site "https://lichess.org/example3"]
+[Date "2026.11.01"]
+[Round "-"]
+[White "SyntheticWhite"]
+[Black "SyntheticBlack"]
+[Result "1-0"]
+[WhiteElo "1800"]
+[BlackElo "1780"]
+[BlackTitle "BOT"]
+[TimeControl "180+0"]
+[Termination "Normal"]
+
+1. e4 e5 1-0
+
+[Event "Rated Blitz game"]
+[Site "https://lichess.org/example4"]
+[Date "2026.11.01"]
+[Round "-"]
+[White "SyntheticWhite"]
+[Black "SyntheticBlack"]
+[Result "0-1"]
+[WhiteElo "1800"]
+[BlackElo "1780"]
+[TimeControl "180+0"]
+[Termination "Time forfeit"]
+
+1. e4 e5 0-1
