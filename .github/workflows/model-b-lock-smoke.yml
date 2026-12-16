@@ -1,0 +1,43 @@
+name: Verify frozen Model B software and predictions
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/model-b-lock-smoke.yml','tests/test_model_b_lock.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - name: Require successful freeze
+        run: |
+          for i in {1..60}; do
+            status="$(gh api repos/$GITHUB_REPOSITORY/actions/runs/49867580233 --jq '.status')"
+            if [[ "$status" == completed ]]; then
+              test "$(gh api repos/$GITHUB_REPOSITORY/actions/runs/49867580233 --jq '.conclusion')" = success
+              exit 0
+            fi
+            sleep 10
+          done
+          exit 1
+      - uses: actions/checkout@v4
+        with:
+          ref: model-b-frozen-v1
+          path: locked
+      - uses: actions/checkout@v4
+        with:
+          ref: 461bf82ff8bd2fcc0cff8dde7f9c80bef83a8f6d
+          path: original
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - run: python tests/test_model_b_lock.py
