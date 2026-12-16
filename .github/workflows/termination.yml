@@ -1,0 +1,50 @@
+name: Termination composition
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/termination.yml','src/termination_decomposition.py','tests/test_termination.py']
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: Successful v2 extraction run ID
+        required: true
+permissions:
+  actions: read
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - run: python tests/test_termination.py
+  analyze:
+    if: github.event_name == 'workflow_dispatch'
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - uses: actions/download-artifact@v4
+        with:
+          name: replication-${{ inputs.run_id }}
+          run-id: ${{ inputs.run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: input
+      - run: |
+          test -f input/checkpoint_manifest.json
+          grep -q 'Parser audit passed: 20000 games' input/audit_result.txt
+          mkdir -p results
+          cp input/checkpoint_manifest.json input/commit.txt input/stream.sha256 results/
+          python src/termination_decomposition.py input/extended_hist.csv results
+      - uses: actions/upload-artifact@v4
+        with:
+          name: termination-${{ github.run_id }}
+          path: results/
+          retention-days: 30
