@@ -1,0 +1,40 @@
+name: Part B marked Erlang pathways
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/part-b-erlang.yml','src/marked_erlang.py','tests/test_marked_erlang.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  discovery:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - run: python tests/test_marked_erlang.py
+      - uses: actions/download-artifact@v4
+        with:
+          name: replication-49701536198
+          run-id: '49701536198'
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: input
+      - run: |
+          test "$(cut -d' ' -f1 input/stream.sha256)" = 6e38c29d29932374257debcf3cf8aab1c19d4aa4f5cccb798a370b9771530774
+          mkdir -p results
+          cp input/checkpoint_manifest.json input/stream.sha256 results/
+          git rev-parse HEAD > results/analysis_commit.txt
+          python src/marked_erlang.py input/extended_hist.csv results
+      - uses: actions/upload-artifact@v4
+        with:
+          name: part-b-erlang-${{ github.run_id }}
+          path: results/
+          retention-days: 90
