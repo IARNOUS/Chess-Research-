@@ -1,0 +1,32 @@
+name: Part B archive block sensitivity
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/part-b-blocks.yml','src/part_b_blocks.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  blocks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: 175e276fcbc0aeb38c3dcd740acb1b6d8aebb3a7
+          path: checkpoints
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - run: python src/part_b_blocks.py checkpoints results
+      - uses: actions/upload-artifact@v4
+        with:
+          name: part-b-blocks-${{ github.run_id }}
+          path: results/
+          retention-days: 90
