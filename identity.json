@@ -1,0 +1,8 @@
+{
+  "audit": "08468440bcada1a050cde4f5b0d324b9361fb9e32288a5db7645b00e1bed65ae",
+  "batch": 2000000,
+  "checkpoint": "2c50f09bcfa184ae432d42c8cd8019434b07b44b4588a305f1d049420b184187",
+  "parser": "21d41f8d89b3c764d666833f01197cbd74b8bc991e430e4a0b7da2c13c9f7400",
+  "schema": 2,
+  "source": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-10.pgn.zst"
+}
