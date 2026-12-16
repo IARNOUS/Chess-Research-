@@ -24,7 +24,7 @@ def evaluate(scores,iv,lock):
     single_mae=float(np.average(abs(single.observed-single.predicted),weights=single.weight))
     # Strong directional forecast: checkmate in high 3+0 bands,
     # 13->28 positive and 28->48 negative, average over specified bands.
-    z=a[(a.control=="180+0")&(a.cause=="checkmate")&a.band.isin([2200,2400])]
+    z=a[(a.control=="180+0")&(a.cause=="checkmate")&a.band.isin([2000,2200])]
     direction={}
     for t1,t2 in [(13,28),(28,48)]:
         zz=z[(z.t1==t1)&(z.t2==t2)]
