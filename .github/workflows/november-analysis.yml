@@ -1,0 +1,66 @@
+name: November empirical analysis
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/november-analysis.yml']
+  workflow_dispatch:
+permissions:
+  actions: read
+  contents: read
+jobs:
+  analyze:
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        analysis: [fit, coupling, stage, termination, transfer]
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      SOURCE_RUN: '49701536198'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - uses: actions/download-artifact@v4
+        with:
+          name: replication-49701536198
+          run-id: 49701536198
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: input
+      - name: Verify provenance and source coverage
+        run: |
+          python - <<'PY'
+          import json,pathlib
+          p=pathlib.Path('input')
+          m=json.loads((p/'checkpoint_manifest.json').read_text())
+          assert m['total']==95146393 and m['parts']==48
+          assert m['compressed_sha256']=='6e38c29d29932374257debcf3cf8aab1c19d4aa4f5cccb798a370b9771530774'
+          assert (p/'stream.sha256').read_text().split()[0]==m['compressed_sha256']
+          assert (p/'audit_result.txt').read_text().strip()=='Parser audit passed: 20000 games'
+          print((p/'replication_counts.csv').read_text())
+          print((p/'summary.json').read_text())
+          PY
+          mkdir -p results
+          cp input/checkpoint_manifest.json input/replication_counts.csv input/summary.json input/commit.txt input/stream.sha256 results/
+          git rev-parse HEAD > results/analysis_commit.txt
+      - name: Execute independent analysis
+        env:
+          MODE: ${{ matrix.analysis }}
+        run: |
+          case "$MODE" in
+            fit) python tests/test_fit.py; python src/fit_replication.py input results ;;
+            coupling) python tests/test_coupling.py; python src/outcome_coupling.py input results ;;
+            stage) python tests/test_stage.py; python src/stage_model.py input results ;;
+            termination) python tests/test_termination.py; python src/termination_decomposition.py input/extended_hist.csv results ;;
+            transfer) python tests/test_transfer.py; python src/transfer.py train input results ;;
+          esac
+      - uses: actions/upload-artifact@v4
+        with:
+          name: november-${{ matrix.analysis }}-${{ github.run_id }}
+          path: results/
+          retention-days: 90
