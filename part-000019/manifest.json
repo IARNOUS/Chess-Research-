@@ -1,0 +1,15 @@
+{
+  "end": 40000000,
+  "files": {
+    "audit_result.txt.gz": "c1f0f59b493adf6ce150be50f3b4a26a3581b687e6eff2875e086a66471019a6",
+    "control_counts.csv.gz": "3487bde773c8a87097796649cd77044a33f72fb8172e4a85c137f8358a8c96bf",
+    "counts.csv.gz": "3973148bdc18585275af1f82b925b69cd2cd31cc0ef26d1902cb7d8a165c0f05",
+    "extended_hist.csv.gz": "5ad7a5100a75ec8a9b3412b2f5750a054810510d2c7091d85d92e8dd5ba77176",
+    "hist.csv.gz": "8e00ac46f13f75469c71ab715954413c38a425963e3b5465f8aeeb1ade62df14",
+    "tags.tsv.gz": "2c3ad2b543b38f7d59b450762426df5af7b07725742fc4bd14d53c550df29c83"
+  },
+  "index": 19,
+  "parser_binary_sha": "0f72c68cb108644006de69d343fe5af9d40722da0cf6fd8dbd3a1369aebfa018",
+  "pgn_sha256": "b7f7f20856ede60a6ad4e69b99269303087a1868ab0c4af59cfe847d7e2f3f85",
+  "start": 38000000
+}
