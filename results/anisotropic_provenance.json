@@ -1,0 +1,54 @@
+{
+  "settings": {
+    "local_reference": [
+      2,
+      100.0,
+      0.0,
+      0.0
+    ],
+    "weak_reference": [
+      2,
+      100.0,
+      500.0,
+      500.0
+    ],
+    "rating_only_100": [
+      2,
+      100.0,
+      0.0,
+      100.0
+    ],
+    "rating_only_500": [
+      2,
+      100.0,
+      0.0,
+      500.0
+    ],
+    "rating_only_2000": [
+      2,
+      100.0,
+      0.0,
+      2000.0
+    ],
+    "anisotropic_20_500": [
+      2,
+      100.0,
+      20.0,
+      500.0
+    ],
+    "anisotropic_100_500": [
+      2,
+      100.0,
+      100.0,
+      500.0
+    ],
+    "anisotropic_20_2000": [
+      2,
+      100.0,
+      20.0,
+      2000.0
+    ]
+  },
+  "wrapper_sha": "0a4105b85734d154ac8f0c8b5ad9840f45b694d47f0c80b4ac524dea673325f9",
+  "implementation_sha": "e31f16becafbcd07f9d6a71f2f7493bdb73b2544198724dbf2ff52554cfe2ede"
+}
