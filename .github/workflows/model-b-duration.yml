@@ -1,0 +1,56 @@
+name: Model B normalized termination tilt
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/model-b-duration.yml','src/model_b_duration.py','tests/test_model_b_duration.py']
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+jobs:
+  development:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: 461bf82ff8bd2fcc0cff8dde7f9c80bef83a8f6d
+          path: frozen
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - run: python tests/test_model_b_duration.py
+      - uses: actions/download-artifact@v4
+        with:
+          name: replication-49701536198
+          run-id: '49701536198'
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: november
+      - uses: actions/download-artifact@v4
+        with:
+          name: replication-49744959442
+          run-id: '49744959442'
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: october
+      - run: |
+          mkdir -p results
+          python src/model_b_duration.py november october results frozen/results/part_b_frozen.json
+          git rev-parse HEAD > results/analysis_commit.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: model-b-duration-${{ github.run_id }}
+          path: results/
+          retention-days: 90
+      - name: Preserve candidate results
+        run: |
+          git config user.name "Chess Research results bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch --orphan "model-b-duration-$GITHUB_RUN_ID"
+          git add -f results/
+          git commit -m "Preserve termination tilt development outputs"
+          git push origin "HEAD:refs/heads/model-b-duration-$GITHUB_RUN_ID"
