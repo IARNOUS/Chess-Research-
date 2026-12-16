@@ -1,0 +1,8 @@
+stage	run_id	permanent_commit	files_under_results
+October original locked evaluation	49849866231	27f8c05a845a85a9ecf3ced5d8dd9f774defdbf2	part_c_gate.json;target_scores.csv;target_intervals.csv;part_c_intervals.csv;checkpoint_manifest.json;stream.sha256;PART_C_LOCK.md;commit.txt;evaluation_commit.txt
+B first development	49855300090	247d849d50794718380cfb74dfb70d07f383c54a	model_b_candidates.json;mark_cv.csv;interval_cv.csv;hazard_cv.csv;analysis_commit.txt
+B smooth residual	49865911856	a57ae68533ee60621a6de2b20849900c6e1e45b9	smooth_candidates.json;smooth_cv.csv;smooth_intervals.csv;smooth_summary.csv;analysis_commit.txt
+B termination tilt	49866123513	f8132bea97133db01c937839d59fc388e9b2ef99	duration_candidates.json;duration_cv.csv;duration_summary.csv;analysis_commit.txt
+B anisotropic selection development	49867064308	4b336be175fc3d85b0ef73b1eb88a3bcf2ee766d	smooth_candidates.json;smooth_cv.csv;smooth_intervals.csv;smooth_summary.csv;anisotropic_provenance.json;analysis_commit.txt
+B final freeze	49867580233	601e5dd1d9c031bd7b5401ff32f2265fc890bb8c	model_b_frozen.json;predictions.csv;selection.json;MODEL_B_LOCK.md;analysis_commit.txt
+B software verification	49867747448	-	Successful workflow logs (training smoke only)
