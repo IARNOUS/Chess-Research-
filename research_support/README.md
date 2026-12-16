@@ -19,3 +19,7 @@ Research agent owns scientific design, model selection, code, numerical experime
 Use append-only dated reports for new milestones. Record source commit, run ID, artifact path and units, cohort and support, denominator, status (discovery / frozen forecast / external test / confirmation), limitations and negative results. New charts must cite machine-readable sources. Keep draft claims distinct from demonstrated findings. Do not publish unpublished source manuscripts, raw private files or credentials; this repository is public.
 
 When a new run completes, first verify successful status and source artifact identity, then prepare a new report and figures. A failed or cancelled run is retained in the log, not represented as evidence. Do not repeat computational work just to prepare documentation.
+
+## Reproducible distribution plotting
+
+See [checkpoint distribution reproduction](DISTRIBUTION_REPRODUCTION.md) for the read-only plotting script, exact count outputs and integrity checks. Full archive execution is still pending.

@@ -41,3 +41,5 @@ Source: [gap_sensitivity_curves.csv](https://github.com/IARNOUS/Chess-Research-/
 ## Next visualization priority
 
 The actual move-count probability mass function, survival function, and conditional duration distributions require aggregating the archived count histograms from the permanent checkpoint branch. Those counts were not loaded for this atlas; no game-level histogram or inferred raw density is presented here. Do not substitute a histogram of cell means for the game-duration distribution. Use the existing aggregate histograms, rather than downloading the original PGN again.
+
+A [reproduction script and instructions](DISTRIBUTION_REPRODUCTION.md) are now available for this step. The empirical figures have not yet been generated.
