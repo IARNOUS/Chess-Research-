@@ -1,0 +1,39 @@
+name: Part C frozen evaluator smoke test
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/part-c-smoke.yml','tests/test_part_c_lock.py','src/part_c_gate.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: 59d26f6c1e813b9a4aa793bae369436d36470b8d
+          path: model
+      - uses: actions/checkout@v4
+        with:
+          ref: 461bf82ff8bd2fcc0cff8dde7f9c80bef83a8f6d
+          path: frozen
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - uses: actions/download-artifact@v4
+        with:
+          name: replication-49701536198
+          run-id: '49701536198'
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: input
+      - run: |
+          printf '%s  frozen/results/part_b_frozen.json\n' 78fcb0d070a730161ff6eb96f58ba3bd0db12b67bcfc1e2c541473d84d82ad9f | sha256sum -c -
+          python tests/test_part_c_lock.py

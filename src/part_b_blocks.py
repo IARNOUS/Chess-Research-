@@ -44,11 +44,13 @@ def main():
         d=count(p);all_counts.append(d)
         tab.extend(dict(block=p.parent.name,**v) for v in slopes(d))
     a=pd.DataFrame(tab);a.to_csv(out/"block_contrasts.csv",index=False)
+    big=pd.DataFrame([dict(block=f"group-{i//4:02}",**v) for i in range(0,len(all_counts),4) for v in slopes(pd.concat(all_counts[i:i+4],ignore_index=True))]);big.to_csv(out/"group_contrasts.csv",index=False)
     pool=slopes(pd.concat(all_counts,ignore_index=True))
     summary=[]
     for v in pool:
-        q=a[(a.band==v["band"])&(a.cause==v["cause"])]
-        x=q.contrast.to_numpy()
-        summary.append(dict(**v,blocks=len(x),same_sign=int((np.sign(x)==np.sign(v["contrast"])).sum()),block_median=float(np.median(x)),q10=float(np.quantile(x,.1)),q90=float(np.quantile(x,.9))))
+        for size,tab in [(1,a),(4,big)]:
+            q=tab[(tab.band==v["band"])&(tab.cause==v["cause"])]
+            x=q.contrast.to_numpy()
+            summary.append(dict(**v,blocks_per_group=size,blocks=len(x),same_sign=int((np.sign(x)==np.sign(v["contrast"])).sum()),block_median=float(np.median(x)) if len(x) else np.nan,q10=float(np.quantile(x,.1)) if len(x) else np.nan,q90=float(np.quantile(x,.9)) if len(x) else np.nan))
     s=pd.DataFrame(summary);s.to_csv(out/"block_summary.csv",index=False);print(s.to_string(index=False))
 if __name__=="__main__":main()
