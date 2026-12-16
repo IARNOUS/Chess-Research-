@@ -44,3 +44,7 @@ October evaluation and input archive workflows succeeded. [October report](repor
 ## Final Model B handoff
 
 See [final Model B report](reports/2026-12-16_model_b_frozen.md) and [locked September protocol](../docs/MODEL_B_LOCK.md). Original A remains frozen. The B freeze and training-only smoke succeeded, and the September extraction run is queued at inspection. Do not interpret training verification as September confirmation.
+
+## September extraction completed
+
+[Receipt and handoff](reports/2026-12-16_september_extraction.md). Comparative evaluation pending; earlier queued status is historical.

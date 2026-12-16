@@ -32,7 +32,7 @@ Source: [anisotropic summary](https://github.com/IARNOUS/Emergent-Statistical-St
 
 ![Directional forecasts](../figures/25_frozen_directional_forecasts.svg)
 
-September compares A, A-refit, B-clock, B and empirical 50/200 on original support. B primary thresholds versus A-refit: mark gain >=0.0002 nats/decisive game; joint gain >=0.005 nats/all game; interval MAE gain >=0.005; sign >=65%. Coverage gates 95% games, 80% cells, 90% November reference weight. A's original six criteria and directional secondary stay unchanged. September staged extraction [49868527002](https://github.com/IARNOUS/Emergent-Statistical-Structure-and-Competing-Termination-Dynamics-in-Chess/actions/runs/49868527002) queued at inspection. No September outcome data read by documentation agent. No model refits or threshold changes.
+September compares A, A-refit, B-clock, B and empirical 50/200 on original support. B primary thresholds versus A-refit: mark gain >=0.0002 nats/decisive game; joint gain >=0.005 nats/all game; interval MAE gain >=0.005; sign >=65%. Coverage gates 95% games, 80% cells, 90% November reference weight. A's original six criteria and directional secondary stay unchanged. September staged extraction [49868527002](https://github.com/IARNOUS/Emergent-Statistical-Structure-and-Competing-Termination-Dynamics-in-Chess/actions/runs/49868527002) completed successfully; comparative evaluation pending. [Extraction handoff](2026-12-16_september_extraction.md). No September outcome data read by documentation agent. No model refits or threshold changes.
 
 ## Original development artifacts
 
