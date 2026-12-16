@@ -28,3 +28,7 @@ See [checkpoint distribution reproduction](DISTRIBUTION_REPRODUCTION.md) for the
 ## Time-critical preservation
 
 See [data preservation plan](DATA_PRESERVATION.md) for the aggregate archive recovery and supplemental November metadata replay before raw range expiry.
+
+## Completed results
+
+[Consolidated results index](RESULTS_INDEX.md) links original outputs, the October locked evaluation and the subsequent exploratory Model B development separately.

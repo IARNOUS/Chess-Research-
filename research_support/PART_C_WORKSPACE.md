@@ -36,3 +36,7 @@ After the research agent releases the completed results, copy the [report templa
 ## Additional preservation completed
 
 The November paper archive [7a0348cc](https://github.com/IARNOUS/Emergent-Statistical-Structure-and-Competing-Termination-Dynamics-in-Chess/tree/7a0348cccd7137e0ffeba62ed92c8de7b32fc90f/paper-data) and supplemental archive [8088976f](https://github.com/IARNOUS/Emergent-Statistical-Structure-and-Competing-Termination-Dynamics-in-Chess/tree/8088976fe8faa888a0c4aec21e885f536993f93d/supplement) both exist, with successful workflow conclusions. November supplemental tables retain exact signed gaps, opening-family duration strata, calendar counts and annotation presence, not player histories or complete trajectories. Do not launch the equivalent October exploratory metadata replay before the research agent releases the target. Raw range expiry remains a separate risk; permanent aggregate data do not reconstruct raw games.
+
+## Completed evaluation and preservation update
+
+October evaluation and input archive workflows succeeded. [October report](reports/2026-12-16_october_validation.md): all six primary criteria passed, secondary directional forecast failed. [Permanent input archive](https://github.com/IARNOUS/Emergent-Statistical-Structure-and-Competing-Termination-Dynamics-in-Chess/tree/f18d950370d8357e4ff4552ef19f743746c5e580). A separate [Model B development run](reports/2026-12-16_model_b_development.md) used both months; untouched confirmation remains pending. The earlier text records the pre-result snapshot.

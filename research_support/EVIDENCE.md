@@ -25,3 +25,9 @@ Raw PGN and temporary range artifacts are not permanently backed up by this dire
 | Part C status and provenance | [Validation workspace](PART_C_WORKSPACE.md) | Evaluation underway at snapshot; no outcomes inspected |
 
 The November workflows verified their internal integrity gates; this documentation pass inspected metadata and branch trees, not independently every byte. October outcome tables remain unexamined by the documentation agent.
+
+## Completed results update
+
+- [October input archive](https://github.com/IARNOUS/Emergent-Statistical-Structure-and-Competing-Termination-Dynamics-in-Chess/tree/f18d950370d8357e4ff4552ef19f743746c5e580), successful preservation run 49850160426; checksum manifest present.
+- [October original evaluator outputs](https://github.com/IARNOUS/Emergent-Statistical-Structure-and-Competing-Termination-Dynamics-in-Chess/tree/27f8c05a845a85a9ecf3ced5d8dd9f774defdbf2), run 49849866231; primary pass, secondary directional fail.
+- [Model B development outputs](https://github.com/IARNOUS/Emergent-Statistical-Structure-and-Competing-Termination-Dynamics-in-Chess/tree/247d849d50794718380cfb74dfb70d07f383c54a), run 49855300090; exploratory two-month candidate fits, no confirmation claim.
