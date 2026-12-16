@@ -1,0 +1,57 @@
+# Figure atlas — November discovery and frozen forecasts
+
+All charts are derived from the immutable [analytical archive](https://github.com/IARNOUS/Chess-Research-/tree/9992d17540a1b62a7978b853aff1ef7d474864c2/saved) or the [locked predictions](https://github.com/IARNOUS/Chess-Research-/blob/57776d8498c784c32513abe30cdfe5b113687e85/predictions/part_c_intervals.csv). No target observations are included. SVG figures use archived values directly, rounded only for display. They are documentation derivatives, not new model fits.
+
+## Replication cohort
+
+![Replication cohort](figures/01_selection.svg)
+
+Source: [replication_counts.csv](https://github.com/IARNOUS/Chess-Research-/blob/9992d17540a1b62a7978b853aff1ef7d474864c2/saved/outputs/replication-49701536198/replication_counts.csv). The strict gap-cutoff discrepancy remains 28 games.
+
+## Upset-duration reversal
+
+![Upset-duration reversal](figures/02_duration_reversal.svg)
+
+Source: [termination_summary.csv](https://github.com/IARNOUS/Chess-Research-/blob/9992d17540a1b62a7978b853aff1ef7d474864c2/saved/outputs/november-termination-49736277443/termination_summary.csv). Plots bands 600–2600 Elo (centers 700–2500); total = within + composition. No causal interpretation.
+
+## Outcome-duration interaction
+
+![Outcome-duration interaction](figures/03_outcome_coupling.svg)
+
+Source: [coupling_coefficients.csv](https://github.com/IARNOUS/Chess-Research-/blob/9992d17540a1b62a7978b853aff1ef7d474864c2/saved/outputs/november-coupling-49736277443/coupling_coefficients.csv). Nominal ±1 SE only; repeated-player dependence remains uncorrected.
+
+## Winner-model comparison
+
+![Winner-model comparison](figures/04_model_comparison.svg)
+
+Source: [interval_summary.csv](https://github.com/IARNOUS/Chess-Research-/blob/9992d17540a1b62a7978b853aff1ef7d474864c2/saved/outputs/part-b-final-49742075811/interval_summary.csv). Rating-fold conditional mark NLL from [final_summary.csv](https://github.com/IARNOUS/Chess-Research-/blob/9992d17540a1b62a7978b853aff1ef7d474864c2/saved/outputs/part-b-final-49742075811/final_summary.csv); constant sign fraction omitted as numerically uninformative.
+
+## Fixed-boundary benchmark
+
+![Fixed-boundary benchmark](figures/05_diffusion_benchmark.svg)
+
+Source: [diffusion_summary.csv](https://github.com/IARNOUS/Chess-Research-/blob/9992d17540a1b62a7978b853aff1ef7d474864c2/saved/outputs/part-b-diffusion-49742358129/diffusion_summary.csv). Same support within this comparison; not a target-month test.
+
+## Frozen prediction map
+
+![Frozen prediction map](figures/06_frozen_prediction_map.svg)
+
+Source: [part_c_intervals.csv](https://github.com/IARNOUS/Chess-Research-/blob/57776d8498c784c32513abe30cdfe5b113687e85/predictions/part_c_intervals.csv). Only 18–48 contrast is displayed; all 455 locked rows remain in the original CSV. Cells without locked support are grey.
+
+## Archive-block sensitivity
+
+![Archive-block sensitivity](figures/07_block_sensitivity.svg)
+
+Source: [block_summary.csv](https://github.com/IARNOUS/Chess-Research-/blob/9992d17540a1b62a7978b853aff1ef7d474864c2/saved/outputs/part-b-blocks-49742865187/block_summary.csv). Four selected rating bands; same-sign fractions are descriptive, not independent-player uncertainties.
+
+## Original archived figures
+
+- [coupling.png](https://github.com/IARNOUS/Chess-Research-/blob/9992d17540a1b62a7978b853aff1ef7d474864c2/saved/outputs/november-coupling-49736277443/coupling.png)
+- [drift_comparison.png](https://github.com/IARNOUS/Chess-Research-/blob/9992d17540a1b62a7978b853aff1ef7d474864c2/saved/outputs/november-diffusion-fit-49736504080/drift_comparison.png)
+- [kurtosis_test.png](https://github.com/IARNOUS/Chess-Research-/blob/9992d17540a1b62a7978b853aff1ef7d474864c2/saved/outputs/november-diffusion-fit-49736504080/kurtosis_test.png)
+- [skew_test.png](https://github.com/IARNOUS/Chess-Research-/blob/9992d17540a1b62a7978b853aff1ef7d474864c2/saved/outputs/november-diffusion-fit-49736504080/skew_test.png)
+- [upset_reversal.png](https://github.com/IARNOUS/Chess-Research-/blob/9992d17540a1b62a7978b853aff1ef7d474864c2/saved/outputs/november-diffusion-fit-49736504080/upset_reversal.png)
+- [equal_cv.png](https://github.com/IARNOUS/Chess-Research-/blob/9992d17540a1b62a7978b853aff1ef7d474864c2/saved/outputs/replication-49701536198/equal_cv.png)
+- [equal_kurtosis.png](https://github.com/IARNOUS/Chess-Research-/blob/9992d17540a1b62a7978b853aff1ef7d474864c2/saved/outputs/replication-49701536198/equal_kurtosis.png)
+- [equal_mean.png](https://github.com/IARNOUS/Chess-Research-/blob/9992d17540a1b62a7978b853aff1ef7d474864c2/saved/outputs/replication-49701536198/equal_mean.png)
+- [equal_skew.png](https://github.com/IARNOUS/Chess-Research-/blob/9992d17540a1b62a7978b853aff1ef7d474864c2/saved/outputs/replication-49701536198/equal_skew.png)

@@ -24,3 +24,7 @@ See [staged archive](docs/STAGED_ARCHIVE.md), [checkpointing](docs/CHECKPOINTS.m
 ## Data and attribution
 
 [Lichess open database](https://database.lichess.org/) (CC0). The supplied predecessor manuscript is not redistributed; bibliographic attribution must be completed before publication. This repository is public. Results are exploratory until independent validation; no claim of established novelty, causal mechanism or a physical phase transition.
+
+## Documentation and visualization desk
+
+See [research support](research_support/README.md), the [figure atlas](research_support/FIGURES.md), and [evidence register](research_support/EVIDENCE.md). These are documentation derivatives; research code, frozen predictions, and checkpoint paths remain unchanged.
