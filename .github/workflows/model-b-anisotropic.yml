@@ -1,0 +1,56 @@
+name: Model B anisotropic graph refinement
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/model-b-anisotropic.yml','src/model_b_anisotropic.py']
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+jobs:
+  development:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: 461bf82ff8bd2fcc0cff8dde7f9c80bef83a8f6d
+          path: frozen
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - run: python tests/test_model_b_smooth.py
+      - uses: actions/download-artifact@v4
+        with:
+          name: replication-49701536198
+          run-id: '49701536198'
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: november
+      - uses: actions/download-artifact@v4
+        with:
+          name: replication-49744959442
+          run-id: '49744959442'
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: october
+      - run: |
+          mkdir -p results
+          python src/model_b_anisotropic.py november october results frozen/results/part_b_frozen.json
+          git rev-parse HEAD > results/analysis_commit.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: model-b-anisotropic-${{ github.run_id }}
+          path: results/
+          retention-days: 90
+      - name: Preserve candidates and diagnostics
+        run: |
+          git config user.name "Chess Research results bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch --orphan "model-b-anisotropic-$GITHUB_RUN_ID"
+          git add -f results/
+          git commit -m "Preserve anisotropic graph candidates and development comparison"
+          git push origin "HEAD:refs/heads/model-b-anisotropic-$GITHUB_RUN_ID"
