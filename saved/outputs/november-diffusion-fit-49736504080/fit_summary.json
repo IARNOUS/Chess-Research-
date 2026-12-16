@@ -1,0 +1,20 @@
+{
+  "delta_white": 22.261597282002015,
+  "se_delta_white": 0.16644196869738967,
+  "bands": [
+    600,
+    800,
+    1000,
+    1200,
+    1400,
+    1600,
+    1800,
+    2000,
+    2200,
+    2400
+  ],
+  "bins": 137,
+  "chi2_per_dof": 3.1571182852253665,
+  "nominal_ks_rejections": 105,
+  "bootstrap_note": "1000 bin multinomial draws; 200 conditional length refits and binomial outcome refits; no player-cluster correction."
+}

@@ -1,0 +1,16 @@
+run_id	artifact_name	artifact_id	role
+49701536198	replication-49701536198	16966519335	replication summary (large histograms excluded from report archive)
+49736277443	november-termination-49736277443	16971095275	termination
+49736277443	november-transfer-49736277443	16970451511	preliminary transfer
+49736277443	november-stage-49736277443	16969892496	stage
+49736277443	november-coupling-49736277443	16969643305	coupling
+49736504080	november-diffusion-fit-49736504080	16969658329	replication fit
+49739245394	part-b-joint-49739245394	16971557594	moving-boundary diagnostic
+49739830828	part-b-erlang-49739830828	16970809595	marked pathways
+49740010943	part-b-rank-49740010943	16971377562	rank
+49740138431	part-b-clock-49740138431	16971059336	clock selection
+49741041487	part-b-relaxation-49741041487	16971819886	relaxation
+49741183741	part-b-risk-response-49741183741	16972627314	risk response
+49742075811	part-b-final-49742075811	16973465373	final frozen model
+49742358129	part-b-diffusion-49742358129	16971539370	discrete diffusion benchmark
+49742865187	part-b-blocks-49742865187	16971799634	archive block sensitivity

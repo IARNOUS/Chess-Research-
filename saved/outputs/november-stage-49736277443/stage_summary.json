@@ -1,0 +1,16 @@
+{
+  "n_test_total": 10544360,
+  "nll_per_game": {
+    "duration_gamma": 3.9989683118715935,
+    "duration_stage": 3.9886307761835678,
+    "outcome_independent": 0.686309898567933,
+    "outcome_interaction": 0.6860696564914383,
+    "outcome_stage": 0.6861525966842973
+  },
+  "joint_nll_per_game": {
+    "gamma_independent": 4.6852782104395265,
+    "gamma_interaction": 4.685037968363032,
+    "stage_pathways": 4.674783372867865
+  },
+  "note": "Alternating held-out gap bins, not independent months; lower is better."
+}

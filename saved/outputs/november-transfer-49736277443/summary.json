@@ -1,0 +1,22 @@
+{
+  "counts": {
+    "all": 95146393,
+    "no_bots": 94617991,
+    "no_tournaments": 86912017,
+    "normal_or_time": 86525996,
+    "180+0": 15277614,
+    "board": 11196293,
+    "decisive": 10684588,
+    "gap_lt_400": 10661834,
+    "missing_ratings_180+0": 0,
+    "unknown_result_in_gap": 0,
+    "populated_bins": 10357554
+  },
+  "weighted_equal_bins": {
+    "skew": 0.8236300999293695,
+    "kurtosis": 0.9837285994517151,
+    "l_skew": 0.13985523700160918,
+    "l_kurtosis": 0.1496864307532158,
+    "cv": 0.44975012931058217
+  }
+}

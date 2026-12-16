@@ -1,0 +1,7 @@
+{
+  "compressed_sha256": "6e38c29d29932374257debcf3cf8aab1c19d4aa4f5cccb798a370b9771530774",
+  "parts": 48,
+  "reference_checksum_verified": false,
+  "source": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-11.pgn.zst",
+  "total": 95146393
+}
