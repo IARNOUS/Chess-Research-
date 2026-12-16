@@ -1,0 +1,126 @@
+name: September 2026 staged extraction (locked A-B validation)
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/staged-september-2026.yml']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: staged-2026-09
+  cancel-in-progress: false
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python tests/test_range_archive.py
+      - run: bash -n scripts/run_staged.sh
+      - name: Verify immutable model locks before acquisition
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          test "$(gh api repos/$GITHUB_REPOSITORY/git/ref/heads/model-b-frozen-v1 --jq '.object.sha')" = 601e5dd1d9c031bd7b5401ff32f2265fc890bb8c
+          test "$(gh api repos/$GITHUB_REPOSITORY/actions/runs/49867747448 --jq '.conclusion')" = success
+          test "$(gh api repos/$GITHUB_REPOSITORY/actions/runs/49867580233 --jq '.conclusion')" = success
+          test "$(gh api repos/$GITHUB_REPOSITORY/git/matching-refs/heads/checkpoint-v2-2026-09 --jq 'length')" = 0
+  plan:
+    needs: test
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.matrix.outputs.matrix }}
+      missing: ${{ steps.matrix.outputs.missing }}
+      plan_id: ${{ steps.matrix.outputs.plan_id }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - env:
+          MONTH: '2026-09'
+        run: |
+          [[ "$MONTH" =~ ^[0-9]{4}-[0-9]{2}$ ]]
+          python src/range_archive.py plan --plan archive_plan.json --url "https://database.lichess.org/standard/lichess_db_standard_rated_${MONTH}.pgn.zst"
+      - id: matrix
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RUNS: ''
+        run: python src/range_archive.py matrix --plan archive_plan.json --repo "$GITHUB_REPOSITORY" --runs "$RUNS"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: archive-plan
+          path: archive_plan.json
+          retention-days: 7
+  download:
+    needs: plan
+    if: needs.plan.outputs.missing != '0'
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: archive-plan
+      - env:
+          INDEX: ${{ matrix.index }}
+        run: python src/range_archive.py fetch --plan archive_plan.json --index "$INDEX" --root chunk
+      - id: artifact
+        env:
+          INDEX: ${{ matrix.index }}
+          PLAN: ${{ needs.plan.outputs.plan_id }}
+        run: printf 'name=raw-%s-%04d\n' "$PLAN" "$INDEX" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ steps.artifact.outputs.name }}
+          path: chunk/
+          compression-level: 0
+          retention-days: 7
+          if-no-files-found: error
+  parse:
+    needs: [plan,download]
+    if: always() && needs.plan.result == 'success' && (needs.download.result == 'success' || needs.download.result == 'skipped') 
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    permissions:
+      contents: write
+      actions: read
+    concurrency:
+      group: checkpoint-v2-2026-09
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: archive-plan
+      - run: pip install -r requirements.txt
+      - run: sudo apt-get update -qq && sudo apt-get install -y zstd
+      - env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          MONTH: '2026-09'
+          EXPECTED_SHA256: ''
+          ARCHIVE_RUNS: ${{ github.run_id }}
+        run: bash scripts/run_staged.sh "$MONTH" archive_plan.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: replication-${{ github.run_id }}
+          path: |
+            out/*.csv
+            out/*.json
+            out/*.png
+            out/*.txt
+            out/tags.tsv
+            out/stream.sha256
+          retention-days: 30
