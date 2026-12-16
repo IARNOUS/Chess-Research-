@@ -38,3 +38,7 @@ Permanent paper data: [November merged tables and figures](https://github.com/IA
 ## Final Model B and September confirmation
 
 [Authoritative October/Model B research report](archive/OCTOBER_MODEL_B_RESEARCH_REPORT.md) · [Computational artifact index](archive/OCTOBER_MODEL_B_ARTIFACTS.tsv) · [Final Model B documentation](research_support/reports/2026-12-16_model_b_frozen.md) · [455 comparative forecasts](archive/model_b_v1_predictions.csv) · [Locked B protocol](docs/MODEL_B_LOCK.md) · [Permanent monthly figure atlas](https://github.com/IARNOUS/Emergent-Statistical-Structure-and-Competing-Termination-Dynamics-in-Chess/tree/509d6f5c1cda89d1ab403a64014820050790874a/month-figures). Model A remains unchanged. Software verification is not external validation.
+
+## Literature section
+
+[Current literature review and reference registry](archive/literature/README.md) — December 16, 2026; chess physics, rating theory, competing risks, graph-regularized models, exponential tilting, predictive validation and novelty limits.

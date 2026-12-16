@@ -48,3 +48,7 @@ This necessary cross-gap constraint cancels arbitrary deterministic boundary geo
 
 ## Publication decision
 The current elementary derivations and flexible distribution fits alone are insufficient for a strong theoretical physics paper. A well-controlled replicated reversal, cross-gap falsification with uncertainty, and independent microscopic validation would materially strengthen the case. Credit the supplied manuscript for its initial empirical observations and baseline; collaborative revision requires the author's agreement. No empirical validation or definitive novelty claim yet.
+
+## Follow-up
+
+The [December 16 literature review](../archive/literature/2026-12-16_review.md) updates this historical snapshot after October validation and final Model B development, including current chess papers and the closest statistical precedents. Original audit text above is preserved.

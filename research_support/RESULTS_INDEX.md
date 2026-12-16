@@ -21,3 +21,5 @@ Use pinned source commits for reproducibility. Original source and results branc
 
 
 [Complete October/Model B computational artifact index](../archive/OCTOBER_MODEL_B_ARTIFACTS.tsv).
+
+[Literature section](../archive/literature/README.md): current review, reference registry, core BibTeX and manuscript claim audit.
