@@ -1,0 +1,57 @@
+{
+  "label": "training",
+  "source": {
+    "compressed_sha256": "6e38c29d29932374257debcf3cf8aab1c19d4aa4f5cccb798a370b9771530774",
+    "parts": 48,
+    "reference_checksum_verified": false,
+    "source": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-11.pgn.zst",
+    "total": 95146393
+  },
+  "excluded_zero": 0,
+  "models": {
+    "empirical_interaction": {
+      "n": 10544360,
+      "coverage": 0.9889818205760847,
+      "duration_nll": 3.9845579206820565,
+      "outcome_nll": 0.6860634373265506,
+      "joint_nll": 4.670621358008607,
+      "weighted_cdf_max": 0.00297456353450829,
+      "weighted_wasserstein": 0.07504082628542189,
+      "weighted_abs_mean_error": 0.057675691668516015,
+      "weighted_abs_win_share_error": 0.0011923865712811428
+    },
+    "gamma_independent": {
+      "n": 10544360,
+      "coverage": 0.9889818205760847,
+      "duration_nll": 3.9989601400002353,
+      "outcome_nll": 0.6863070097192998,
+      "joint_nll": 4.685267149719535,
+      "weighted_cdf_max": 0.026842675677518933,
+      "weighted_wasserstein": 0.615738333422926,
+      "weighted_abs_mean_error": 0.05762873030973981,
+      "weighted_abs_win_share_error": 0.0011923391291801015
+    },
+    "gamma_interaction": {
+      "n": 10544360,
+      "coverage": 0.9889818205760847,
+      "duration_nll": 3.9989601400002353,
+      "outcome_nll": 0.6860634373265506,
+      "joint_nll": 4.6850235773267865,
+      "weighted_cdf_max": 0.026842675677518933,
+      "weighted_wasserstein": 0.615738333422926,
+      "weighted_abs_mean_error": 0.05762873030973981,
+      "weighted_abs_win_share_error": 0.0011923865712811428
+    },
+    "stage": {
+      "n": 10544360,
+      "coverage": 0.9889818205760847,
+      "duration_nll": 3.9886228532817847,
+      "outcome_nll": 0.6861479925869979,
+      "joint_nll": 4.674770845868783,
+      "weighted_cdf_max": 0.016913891014901386,
+      "weighted_wasserstein": 0.43432518685118005,
+      "weighted_abs_mean_error": 0.057680796476665554,
+      "weighted_abs_win_share_error": 0.0011782924677566475
+    }
+  }
+}

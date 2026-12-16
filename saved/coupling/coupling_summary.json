@@ -1,0 +1,9 @@
+{
+  "n_test_total": 10544360,
+  "nll_per_game": {
+    "0": 0.6863098985677816,
+    "1": 0.686101052196091,
+    "2": 0.6860696564916589
+  },
+  "note": "Held-out alternating gap bins within one month; nominal Hessian errors assume independent games."
+}
