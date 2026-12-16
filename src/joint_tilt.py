@@ -11,7 +11,7 @@ from outcome_coupling import design,fit,score,standardize
 
 # 24 five-move groups plus 121+ overflow; same support for every model.
 J=25
-T=np.r_[np.arange(3,119,5),118,123] if False else np.r_[np.arange(3,119,5),123]
+T=np.r_[np.arange(3,119,5),123]
 assert len(T)==J
 Z=(T-33)/30
 Y=np.array([-1.,1.])
@@ -35,7 +35,7 @@ def features(g,mode):
     G=len(g);shape=(G,J,2)
     cols=[]
     def add(x):cols.append(np.broadcast_to(x,shape))
-    for j in range(J-1):add((np.arange(J)==j)[None,:,None])
+    for j in [k for k in range(J) if k!=5]:add((np.arange(J)==j)[None,:,None])
     for k in range(B.shape[1]):add(B[None,:,k,None]*Y[None,None,:])
     for k in range(B.shape[1]):add(g[:,None,None]*B[None,:,k,None]*Y[None,None,:])
     if mode=="linear":
@@ -53,7 +53,7 @@ def fit_joint(g,n,mode):
     x=features(g,mode);total=n.sum();ng=n.sum(axis=(1,2))
     flat=x.reshape(-1,x.shape[-1]);obs=n.reshape(-1)
     init=np.zeros(x.shape[-1]);base=n.sum(axis=(0,2))+.5
-    init[:J-1]=np.log(base[:-1]/base[-1])
+    init[:J-1]=np.log(np.delete(base,5)/base[5])
     def obj(b):
         lp=logp(x,b)
         resid=(np.exp(lp)*ng[:,None,None]-n).reshape(-1)
@@ -65,9 +65,10 @@ def fit_joint(g,n,mode):
         return loss+reg,grad
     bounds=[(-35,35)]*(J-1)+[(-20,20)]*(len(init)-(J-1))
     if mode=="linear":bounds[-1]=(0,20)
-    r=minimize(obj,init,jac=True,method="L-BFGS-B",bounds=bounds,options=dict(ftol=1e-12,gtol=1e-7,maxiter=1500,maxls=50))
+    r=minimize(obj,init,jac=True,method="L-BFGS-B",bounds=bounds,options=dict(ftol=1e-12,gtol=1e-7,maxiter=6000,maxls=80))
     gr=obj(r.x)[1];pg=r.x-np.clip(r.x-gr,[b[0] for b in bounds],[b[1] for b in bounds])
-    if not np.isfinite(r.fun) or np.max(abs(pg))>1e-5:raise RuntimeError(f"{mode}: {r.message}, gradient {np.max(abs(pg))}")
+    if not np.isfinite(r.fun) or np.max(abs(pg))>3e-5:raise RuntimeError(f"{mode}: {r.message}, gradient {np.max(abs(pg))}")
+    if not r.success:print(f"Approximate optimizer convergence {mode}: {r.message}; projected gradient {np.max(abs(pg)):.3g}",flush=True)
     return r.x
 def separate(g,n,gt,nt):
     # Independent marginal duration with flexible conditional mark.

@@ -21,6 +21,7 @@ jobs:
           python-version: '3.12'
       - run: pip install -r requirements.txt
       - run: python tests/test_joint_tilt.py
+      - run: python tests/test_mixture_bound.py
       - uses: actions/download-artifact@v4
         with:
           name: replication-49701536198
