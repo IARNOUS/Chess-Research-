@@ -1,5 +1,8 @@
 name: Preserve supplemental November metadata
 on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/preserve-november-metadata.yml']
   workflow_dispatch:
 permissions:
   contents: write
@@ -46,6 +49,8 @@ jobs:
           p=Path("supplement")
           with (p/"counts.csv").open() as f:
               count={r["stage"]:int(r["count"]) for r in csv.DictReader(f)}
+          assert count["histogram"]==71308049, count
+          assert count["eligible"]==71335758, count
           for name in ("exact_gap_counts.csv","opening_family_duration.csv","calendar_counts.csv","annotation_coverage.csv"):
               with (p/name).open() as f:
                   assert sum(int(r["count"]) for r in csv.DictReader(f))==count["histogram"], name

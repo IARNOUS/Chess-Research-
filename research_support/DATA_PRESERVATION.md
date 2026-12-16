@@ -8,7 +8,7 @@ November source: [run 49701536198](https://github.com/IARNOUS/Chess-Research-/ac
 
 ## Raw-dependent fields worth preserving before December 23
 
-A separate [manual supplemental workflow](../.github/workflows/preserve-november-metadata.yml) replays the **existing verified GitHub range artifacts only**; it never contacts Lichess for new raw bytes. It is deliberately manual because a 30.9 GB replay is computationally substantial and may compete with the active October extraction. Run it before expiry if resources permit. The new [metadata reducer](scripts/november_metadata.cpp) keeps no game records or usernames. It uses the existing parser's filters and derives:
+A separate [supplemental workflow](../.github/workflows/preserve-november-metadata.yml) replays the **existing verified GitHub range artifacts only**; it never contacts Lichess for new raw bytes. The initial launch is triggered by the workflow-definition push to capture these fields before expiry; it can also be dispatched manually. A 30.9 GB replay is computationally substantial and may compete for runner capacity with the active October extraction, but uses a distinct job, November-only source and output branch. No new research models or held-out observations are accessed. The new [metadata reducer](scripts/november_metadata.cpp) keeps no game records or usernames. It uses the existing parser's filters and derives:
 
 | Aggregate | Future paper use |
 |---|---|
@@ -23,4 +23,4 @@ All tables reconcile to the extended six-control eligible histogram cohort, with
 
 Keep immutable source checkpoints and all model outputs, original source digest, code commit, source run, extraction/filter schema, count reconciliation, training/validation split and negative results. Before each temporary artifact expires, preserve its approved aggregate outputs and verify branch existence and checksum manifest. Do not inspect held-out target outcomes outside the locked validation protocol; archive its original evaluator outputs after the research agent releases them.
 
-A truly permanent raw archive requires separate user-controlled storage; Git branches are for reduced statistics, not 30 GB raw files. If the supplemental workflow is not run before expiry, recovering its new fields would require rereading the original archive. Current status: workflow definitions committed; aggregate preservation triggered by push, supplemental replay not automatically dispatched. Do not treat unexecuted extraction as results.
+A truly permanent raw archive requires separate user-controlled storage; Git branches are for reduced statistics, not 30 GB raw files. If the supplemental workflow is not run before expiry, recovering its new fields would require rereading the original archive. Current status: workflow definitions committed; aggregate preservation triggered by push, supplemental replay triggered by the follow-up workflow-definition push. Do not treat unexecuted extraction as results.
