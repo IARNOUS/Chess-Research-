@@ -11,3 +11,5 @@
 | September confirmation | Pending | No results archived at this snapshot |
 
 Use pinned source commits for reproducibility. Original source and results branches must not be deleted. This index does not claim permanent raw PGN storage.
+
+[Monthly and combined comparison atlas](reports/2026-12-16_cross_month_comparison.md).

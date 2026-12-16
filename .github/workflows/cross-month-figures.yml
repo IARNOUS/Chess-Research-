@@ -1,0 +1,45 @@
+name: Archive October November comparison figures
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/cross-month-figures.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: documentation-cross-month
+  cancel-in-progress: false
+jobs:
+  figures:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy pandas matplotlib
+      - name: Restore pinned archives
+        run: |
+          set -euo pipefail
+          for pair in "nov:175e276fcbc0aeb38c3dcd740acb1b6d8aebb3a7" "oct:5330558e24e6bff6bd248a0eea0732d93384d574" "na:7a0348cccd7137e0ffeba62ed92c8de7b32fc90f" "oa:f18d950370d8357e4ff4552ef19f743746c5e580" "nf:461bf82ff8bd2fcc0cff8dde7f9c80bef83a8f6d" "of:27f8c05a845a85a9ecf3ced5d8dd9f774defdbf2"; do
+            git fetch --depth=1 origin "${pair#*:}"
+            git worktree add --detach "$RUNNER_TEMP/${pair%%:*}" FETCH_HEAD
+          done
+      - name: Generate matched and pooled figures
+        run: |
+          set -euo pipefail
+          python research_support/scripts/cross_month_figures.py "$RUNNER_TEMP/nov" "$RUNNER_TEMP/oct" "$RUNNER_TEMP/na/paper-data" "$RUNNER_TEMP/oa/validation-inputs" "$RUNNER_TEMP/nf/results" "$RUNNER_TEMP/of/results" month-figures
+          git rev-parse HEAD > month-figures/documentation_commit.txt
+          (cd month-figures && find . -type f -print0 | sort -z | xargs -0 sha256sum > /tmp/month-sums && mv /tmp/month-sums SHA256SUMS)
+      - name: Preserve figures and exact tables
+        run: |
+          set -euo pipefail
+          git config user.name "Chess Research archive bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          export GIT_INDEX_FILE="$(mktemp -u)"
+          git read-tree --empty
+          git add -f month-figures/
+          tree=$(git write-tree)
+          commit=$(git commit-tree "$tree" -m "Preserve October November matched and pooled descriptive figures")
+          git push origin "$commit:refs/heads/cross-month-figures-$GITHUB_RUN_ID"
