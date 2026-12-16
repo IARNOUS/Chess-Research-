@@ -1,0 +1,41 @@
+name: November diffusion fit retry
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/november-fit-retry.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  fit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - uses: actions/download-artifact@v4
+        with:
+          name: replication-49701536198
+          run-id: '49701536198'
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: input
+      - run: |
+          test "$(cut -d' ' -f1 input/stream.sha256)" = 6e38c29d29932374257debcf3cf8aab1c19d4aa4f5cccb798a370b9771530774
+          grep -Fxq 'Parser audit passed: 20000 games' input/audit_result.txt
+          mkdir -p results
+          cp input/checkpoint_manifest.json input/commit.txt input/stream.sha256 results/
+          git rev-parse HEAD > results/analysis_commit.txt
+          python tests/test_fit.py
+          python src/fit_replication.py input results
+      - uses: actions/upload-artifact@v4
+        with:
+          name: november-diffusion-fit-${{ github.run_id }}
+          path: results/
+          retention-days: 90

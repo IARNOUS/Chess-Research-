@@ -61,14 +61,27 @@ def fit_band(g,delta,obs=None):
     return a.x,np.sum(a.fun**2)
 
 def fit_wins(g):
+    # Scale the color edge in units of 100 Elo and normalize the loss.
+    # Analytic gradient avoids finite-difference cancellation on millions of games.
     bands=sorted(g.band.unique()); ix=np.searchsorted(bands,g.band)
-    x=g.mean_gap.to_numpy(); w=g.n_white.to_numpy(); N=g.n.to_numpy()
+    x=g.mean_gap.to_numpy()/100; w=g.n_white.to_numpy(dtype=float); N=g.n.to_numpy(dtype=float)
+    total=N.sum()
     def obj(a):
-        eta=2*a[1:][ix]*(x+a[0])/1000
-        return np.sum(N*np.logaddexp(0,eta)-w*eta)
-    res=minimize(obj,[20]+[2]*len(bands),method="L-BFGS-B",bounds=[(-300,300)]+[(0,30)]*len(bands),options={"ftol":1e-13,"maxiter":1000})
-    if not res.success: raise RuntimeError(res.message)
-    return res.x[0],dict(zip(bands,res.x[1:]))
+        z=x+a[0]; c=a[1:][ix]
+        eta=.2*c*z
+        resid=N*expit(eta)-w
+        loss=np.sum(w*np.logaddexp(0,-eta)+(N-w)*np.logaddexp(0,eta))/total
+        grad=np.r_[np.dot(resid,.2*c),np.bincount(ix,weights=resid*.2*z,minlength=len(bands))]/total
+        return loss,grad
+    bounds=[(-3,3)]+[(0,30)]*len(bands)
+    res=minimize(obj,[.2]+[2]*len(bands),jac=True,method="L-BFGS-B",bounds=bounds,
+                 options={"ftol":1e-14,"gtol":1e-9,"maxiter":2000,"maxls":50})
+    # Check projected first-order optimality rather than ignoring solver errors.
+    grad=obj(res.x)[1]
+    proj=res.x-np.clip(res.x-grad,[b[0] for b in bounds],[b[1] for b in bounds])
+    if not np.isfinite(res.fun) or np.max(abs(proj))>1e-6:
+        raise RuntimeError(f"Outcome optimizer failed: {res.message}; projected gradient {np.max(abs(proj))}")
+    return 100*res.x[0],dict(zip(bands,res.x[1:]))
 
 def main():
     src=Path(sys.argv[1]); out=Path(sys.argv[2]); out.mkdir(parents=True,exist_ok=True)
