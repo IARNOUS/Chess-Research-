@@ -55,3 +55,7 @@ Source: [block_summary.csv](https://github.com/IARNOUS/Chess-Research-/blob/9992
 - [equal_kurtosis.png](https://github.com/IARNOUS/Chess-Research-/blob/9992d17540a1b62a7978b853aff1ef7d474864c2/saved/outputs/replication-49701536198/equal_kurtosis.png)
 - [equal_mean.png](https://github.com/IARNOUS/Chess-Research-/blob/9992d17540a1b62a7978b853aff1ef7d474864c2/saved/outputs/replication-49701536198/equal_mean.png)
 - [equal_skew.png](https://github.com/IARNOUS/Chess-Research-/blob/9992d17540a1b62a7978b853aff1ef7d474864c2/saved/outputs/replication-49701536198/equal_skew.png)
+
+## Additional statistical figures
+
+See the [statistical atlas](STATISTICAL_ATLAS.md) for moment geometry, residual distributions, prediction calibration, grouped block variability, termination composition, and exploratory skill-sensitivity profiles.
