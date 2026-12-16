@@ -1,0 +1,23 @@
+type	value	count
+Event	Blitz swiss	207515
+Event	Bullet swiss	59734
+Event	Classical swiss	11604
+Event	Rapid swiss	224694
+Event	Rated Blitz game	39301029
+Event	Rated Blitz tournament	3476275
+Event	Rated Bullet game	31009424
+Event	Rated Bullet tournament	2123319
+Event	Rated Classical game	601844
+Event	Rated Classical tournament	30858
+Event	Rated Correspondence game	101718
+Event	Rated Rapid game	16002204
+Event	Rated Rapid tournament	1073316
+Event	Rated UltraBullet game	414290
+Event	Rated UltraBullet tournament	508538
+Event	UltraBullet swiss	31
+Termination	Abandoned	575612
+Termination	Insufficient material	16124
+Termination	Normal	64900626
+Termination	Rules infraction	3428
+Termination	Time forfeit	29621834
+Termination	Unterminated	28769
