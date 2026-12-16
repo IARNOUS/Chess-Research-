@@ -1,0 +1,35 @@
+{
+  "coverage": 0.992583822119841,
+  "interval_cell_coverage": 0.989010989010989,
+  "interval_reference_weight_coverage": 0.9994889561648995,
+  "gain_vs_constant": 0.00010264844431573383,
+  "gain_vs_single": 6.608085393844387e-05,
+  "excess_vs_flexible": 1.5069382159893507e-06,
+  "hazard_joint_excess_vs_empirical": 0.009541629697122467,
+  "interval_mae": 0.05015406500645128,
+  "interval_sign": 0.7366947538132891,
+  "single_interval_mae": 0.0661702151457129,
+  "tests": {
+    "mark_gain_vs_constant": true,
+    "mark_gain_vs_single": true,
+    "near_flexible": true,
+    "interval_mae": true,
+    "interval_sign": true,
+    "interval_gain_vs_single": true
+  },
+  "primary_status": "pass",
+  "secondary_hazard_status": "within_tolerance",
+  "directional_secondary_status": "fail",
+  "directional_secondary": {
+    "13_28": {
+      "n_cells": 2,
+      "observed_mean": -0.06271056021356064,
+      "predicted_mean": 0.0590039813452332
+    },
+    "28_48": {
+      "n_cells": 2,
+      "observed_mean": -0.11105239664885169,
+      "predicted_mean": -0.0313152034298638
+    }
+  }
+}
