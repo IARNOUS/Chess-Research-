@@ -1,0 +1,61 @@
+name: Compare frozen A and B on September
+on:
+  workflow_dispatch:
+    inputs:
+      target_run:
+        description: Successful staged September extraction run ID
+        required: true
+permissions:
+  contents: write
+  actions: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      TARGET_RUN: ${{ inputs.target_run }}
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: model-b-frozen-v1
+          path: locked
+      - uses: actions/checkout@v4
+        with:
+          ref: 461bf82ff8bd2fcc0cff8dde7f9c80bef83a8f6d
+          path: original
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - run: |
+          [[ "$TARGET_RUN" =~ ^[0-9]+$ ]]
+          test "$(gh api repos/$GITHUB_REPOSITORY/actions/runs/$TARGET_RUN --jq '.conclusion')" = success
+      - uses: actions/download-artifact@v4
+        with:
+          name: replication-${{ inputs.target_run }}
+          run-id: ${{ inputs.target_run }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: target
+      - run: |
+          test "$(cat target/audit_result.txt)" = "Parser audit passed: 20000 games"
+          python src/model_b_final.py evaluate target original/results/part_b_frozen.json locked/results predictions/part_c_intervals.csv results
+          cp target/checkpoint_manifest.json target/stream.sha256 results/
+          cp locked/results/selection.json locked/results/predictions.csv locked/results/MODEL_B_LOCK.md results/
+          git rev-parse HEAD > results/evaluation_commit.txt
+          git -C locked rev-parse HEAD > results/lock_commit.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: part-c-comparison-${{ github.run_id }}
+          path: results/
+          retention-days: 90
+      - run: |
+          git config user.name "Chess Research results bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch --orphan part-c-comparison-$GITHUB_RUN_ID
+          git add -f results/
+          git commit -m "September comparison of locked A and B without refitting"
+          git push origin "HEAD:refs/heads/part-c-comparison-$GITHUB_RUN_ID"

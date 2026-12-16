@@ -1,0 +1,73 @@
+name: Freeze final Model B and September predictions
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/model-b-freeze.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+jobs:
+  lock:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: 461bf82ff8bd2fcc0cff8dde7f9c80bef83a8f6d
+          path: original
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - name: Require successful anisotropic development
+        run: |
+          for i in {1..60}; do
+            status="$(gh api repos/$GITHUB_REPOSITORY/actions/runs/49867064308 --jq '.status')"
+            if [[ "$status" == completed ]]; then
+              test "$(gh api repos/$GITHUB_REPOSITORY/actions/runs/49867064308 --jq '.conclusion')" = success
+              exit 0
+            fi
+            sleep 10
+          done
+          exit 1
+      - uses: actions/download-artifact@v4
+        with:
+          name: model-b-development-49855300090
+          run-id: '49855300090'
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: first
+      - uses: actions/download-artifact@v4
+        with:
+          name: model-b-anisotropic-49867064308
+          run-id: '49867064308'
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: smooth
+      - uses: actions/download-artifact@v4
+        with:
+          name: model-b-duration-49866123513
+          run-id: '49866123513'
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: duration
+      - run: |
+          python src/model_b_final.py freeze original/results/part_b_frozen.json first smooth duration predictions/part_c_intervals.csv results
+          cp docs/MODEL_B_LOCK.md results/
+          git rev-parse HEAD > results/analysis_commit.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: model-b-frozen-${{ github.run_id }}
+          path: results/
+          retention-days: 90
+      - name: Permanently freeze without overwriting
+        run: |
+          git config user.name "Chess Research results bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch --orphan model-b-frozen-v1
+          git add -f results/
+          git commit -m "Freeze Model B selected on November and October, before September"
+          git push origin HEAD:refs/heads/model-b-frozen-v1
