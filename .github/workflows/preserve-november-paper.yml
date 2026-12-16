@@ -1,0 +1,92 @@
+name: Preserve November paper data
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/preserve-november-paper.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: documentation-november-paper
+  cancel-in-progress: false
+jobs:
+  preserve:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      SOURCE_RUN: '49701536198'
+      SOURCE_ARTIFACT: '16966519335'
+      CHECKPOINT: '175e276fcbc0aeb38c3dcd740acb1b6d8aebb3a7'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy matplotlib
+      - name: Preserve complete aggregate artifact and metadata
+        run: |
+          set -euo pipefail
+          mkdir -p paper-data/replication
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$SOURCE_ARTIFACT" > paper-data/artifact_metadata.json
+          test "$(jq -r .name paper-data/artifact_metadata.json)" = "replication-$SOURCE_RUN"
+          gh run download "$SOURCE_RUN" --repo "$GITHUB_REPOSITORY" --name "replication-$SOURCE_RUN" --dir restored
+          find restored -type f -printf '%P\n' | sort > paper-data/artifact_file_inventory.txt
+          for f in restored/*; do
+            test -f "$f" || continue
+            case "$(basename "$f")" in
+              audit.pgn|audit.tsv|*.pgn|*.pgn.zst|*player*) continue ;;
+              *.csv|*.json|*.png|*.txt|tags.tsv|stream.sha256)
+                if [[ "$f" == *.csv ]]; then
+                  gzip -n -c "$f" > "paper-data/replication/$(basename "$f").gz"
+                else
+                  cp "$f" paper-data/replication/
+                fi ;;
+            esac
+          done
+          for f in hist.csv extended_hist.csv counts.csv control_counts.csv bins.csv equal.csv outcomes.csv; do
+            test -s "paper-data/replication/$f.gz"
+          done
+          test -s paper-data/replication/summary.json
+          test "$(cut -d' ' -f1 paper-data/replication/stream.sha256)" = 6e38c29d29932374257debcf3cf8aab1c19d4aa4f5cccb798a370b9771530774
+          gh run download "$SOURCE_RUN" --repo "$GITHUB_REPOSITORY" --name archive-plan --dir paper-data/source_plan
+          gh api --paginate "repos/$GITHUB_REPOSITORY/actions/runs/$SOURCE_RUN/artifacts?per_page=100" --jq '.artifacts[] | {id,name,size_in_bytes,expired,expires_at,digest}' | jq -s . > paper-data/source_artifacts.json
+          git rev-parse HEAD > paper-data/documentation_commit.txt
+      - name: Publish aggregate archive before plotting
+        run: |
+          set -euo pipefail
+          (cd paper-data && find . -type f -print0 | sort -z | xargs -0 sha256sum > /tmp/paper-sums && mv /tmp/paper-sums SHA256SUMS)
+          git config user.name "Chess Research archive bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f paper-data/
+          tree=$(git write-tree)
+          # Build a separate archive branch without including main's tracked source tree.
+          git reset -- paper-data/
+          export GIT_INDEX_FILE="$(mktemp -u)"
+          git read-tree --empty
+          git add -f paper-data/
+          tree=$(git write-tree)
+          commit=$(git commit-tree "$tree" -m "Preserve full November aggregate replication artifact")
+          git push origin "$commit:refs/heads/paper-data-november-$GITHUB_RUN_ID"
+      - name: Validate and render exact checkpoint distributions
+        run: |
+          set -euo pipefail
+          python research_support/scripts/test_checkpoint_distributions.py
+          git fetch origin "$CHECKPOINT"
+          git worktree add --detach "$RUNNER_TEMP/checkpoints" "$CHECKPOINT"
+          python research_support/scripts/checkpoint_distributions.py "$RUNNER_TEMP/checkpoints" paper-data/distributions
+          python -c 'import json; assert json.load(open("paper-data/distributions/provenance.json"))["verified_legacy_board_decisive_count"] == 10661834'
+      - name: Publish figure and exact-count derivative
+        run: |
+          set -euo pipefail
+          rm paper-data/SHA256SUMS
+          (cd paper-data && find . -type f -print0 | sort -z | xargs -0 sha256sum > /tmp/paper-sums && mv /tmp/paper-sums SHA256SUMS)
+          git fetch origin "refs/heads/paper-data-november-$GITHUB_RUN_ID"
+          parent=$(git rev-parse FETCH_HEAD)
+          export GIT_INDEX_FILE="$(mktemp -u)"
+          git read-tree --empty
+          git add -f paper-data/
+          tree=$(git write-tree)
+          commit=$(git commit-tree "$tree" -p "$parent" -m "Preserve exact duration distributions and rendered figures")
+          git push origin "$commit:refs/heads/paper-data-november-$GITHUB_RUN_ID"

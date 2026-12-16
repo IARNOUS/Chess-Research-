@@ -23,3 +23,7 @@ When a new run completes, first verify successful status and source artifact ide
 ## Reproducible distribution plotting
 
 See [checkpoint distribution reproduction](DISTRIBUTION_REPRODUCTION.md) for the read-only plotting script, exact count outputs and integrity checks. Full archive execution is still pending.
+
+## Time-critical preservation
+
+See [data preservation plan](DATA_PRESERVATION.md) for the aggregate archive recovery and supplemental November metadata replay before raw range expiry.

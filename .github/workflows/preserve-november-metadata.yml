@@ -1,0 +1,66 @@
+name: Preserve supplemental November metadata
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: documentation-november-raw
+  cancel-in-progress: false
+jobs:
+  preserve:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      SOURCE_RUN: '49701536198'
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y zstd
+      - name: Compile supplemental reducer and validate sample
+        run: |
+          set -euo pipefail
+          mkdir -p build sample supplement
+          g++ -std=c++17 -O3 research_support/scripts/november_metadata.cpp -o build/metadata
+          build/metadata sample < tests/smoke.pgn
+          test -s sample/counts.csv
+      - name: Restore exact existing compressed range plan
+        run: |
+          set -euo pipefail
+          gh run download "$SOURCE_RUN" --repo "$GITHUB_REPOSITORY" --name archive-plan --dir supplement
+          python -c 'import json; x=json.load(open("supplement/archive_plan.json")); assert x["url"].endswith("2026-11.pgn.zst") and x["size"]==30885485643'
+      - name: Stream only archived November chunks, no origin downloads
+        run: |
+          set -euo pipefail
+          fifo="$(mktemp -d)/hash"
+          mkfifo "$fifo"
+          sha256sum < "$fifo" > supplement/stream.sha256 &
+          hashpid=$!
+          python src/range_archive.py stream --plan supplement/archive_plan.json --repo "$GITHUB_REPOSITORY" --runs "$SOURCE_RUN" | tee "$fifo" | zstd -dc | build/metadata supplement
+          wait "$hashpid"
+          test "$(cut -d' ' -f1 supplement/stream.sha256)" = 6e38c29d29932374257debcf3cf8aab1c19d4aa4f5cccb798a370b9771530774
+          test "$(awk -F, '$1=="raw"{print $2}' supplement/counts.csv)" = 95146393
+          python - <<'PY'
+          import csv
+          from pathlib import Path
+          p=Path("supplement")
+          with (p/"counts.csv").open() as f:
+              count={r["stage"]:int(r["count"]) for r in csv.DictReader(f)}
+          for name in ("exact_gap_counts.csv","opening_family_duration.csv","calendar_counts.csv","annotation_coverage.csv"):
+              with (p/name).open() as f:
+                  assert sum(int(r["count"]) for r in csv.DictReader(f))==count["histogram"], name
+          PY
+      - name: Save compact non-player aggregate outputs
+        run: |
+          set -euo pipefail
+          git rev-parse HEAD > supplement/commit.txt
+          for f in supplement/*.csv; do gzip -n "$f"; done
+          (cd supplement && find . -type f -print0 | sort -z | xargs -0 sha256sum > /tmp/supplement-sums && mv /tmp/supplement-sums SHA256SUMS)
+          git config user.name "Chess Research archive bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          export GIT_INDEX_FILE="$(mktemp -u)"
+          git read-tree --empty
+          git add -f supplement/
+          tree=$(git write-tree)
+          commit=$(git commit-tree "$tree" -m "Preserve supplemental November metadata aggregates")
+          git push origin "$commit:refs/heads/supplement-november-$GITHUB_RUN_ID"
