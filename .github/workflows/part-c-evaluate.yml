@@ -1,0 +1,75 @@
+name: Part C locked external evaluation
+on:
+  workflow_dispatch:
+    inputs:
+      target_run:
+        description: Successful staged October extraction run ID
+        required: true
+permissions:
+  actions: read
+  contents: write
+jobs:
+  evaluate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      TARGET_RUN: ${{ inputs.target_run }}
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: 59d26f6c1e813b9a4aa793bae369436d36470b8d
+          path: model
+      - uses: actions/checkout@v4
+        with:
+          ref: 461bf82ff8bd2fcc0cff8dde7f9c80bef83a8f6d
+          path: frozen
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r model/requirements.txt
+      - name: Require successful staged target
+        run: |
+          [[ "$TARGET_RUN" =~ ^[0-9]+$ ]]
+          test "$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$TARGET_RUN" --jq '.conclusion')" = success
+      - uses: actions/download-artifact@v4
+        with:
+          name: replication-${{ inputs.target_run }}
+          run-id: ${{ inputs.target_run }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: target
+      - name: Verify source and immutable model
+        run: |
+          printf '%s  frozen/results/part_b_frozen.json\n' 78fcb0d070a730161ff6eb96f58ba3bd0db12b67bcfc1e2c541473d84d82ad9f | sha256sum -c -
+          python - <<'PY'
+          import json
+          m=json.load(open('target/checkpoint_manifest.json'))
+          assert m['source'].endswith('_2026-10.pgn.zst')
+          assert m['parts']>0 and m['total']>0
+          assert open('target/audit_result.txt').read().strip()=='Parser audit passed: 20000 games'
+          # Total distinct-game ceiling for first external test.
+          assert m['total']+95146393<=1000000000
+          PY
+      - name: Evaluate without refitting
+        run: |
+          python model/src/part_b_final.py evaluate target results frozen/results/part_b_frozen.json
+          python src/part_c_gate.py results predictions/part_c_intervals.csv
+          cp target/checkpoint_manifest.json target/commit.txt target/stream.sha256 results/
+          cp predictions/part_c_intervals.csv docs/PART_C_LOCK.md results/
+          git rev-parse HEAD > results/evaluation_commit.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: part-c-october-${{ github.run_id }}
+          path: results/
+          retention-days: 90
+      - name: Preserve evaluation permanently
+        run: |
+          git config user.name "Chess Research results bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch --orphan "part-c-october-$GITHUB_RUN_ID"
+          git add -f results/
+          git commit -m "Preserve October locked evaluation without refitting"
+          git push origin "HEAD:refs/heads/part-c-october-$GITHUB_RUN_ID"
