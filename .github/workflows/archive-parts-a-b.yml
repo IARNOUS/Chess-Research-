@@ -1,0 +1,51 @@
+name: Preserve Parts A and B research archive
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/archive-parts-a-b.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Restore exact successful aggregate analysis artifacts
+        run: |
+          set -euo pipefail
+          mkdir -p saved
+          cp archive/PARTS_A_B_RESEARCH_REPORT.md archive/PARTS_A_B_ARTIFACTS.tsv saved/
+          cp predictions/part_c_intervals.csv docs/PART_C_LOCK.md saved/
+          tail -n +2 archive/PARTS_A_B_ARTIFACTS.tsv | while IFS=$'\t' read -r run name artifact role; do
+            test "$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$artifact" --jq '.name')" = "$name"
+            gh run download "$run" --repo "$GITHUB_REPOSITORY" --name "$name" --dir "download/$name"
+            mkdir -p "saved/outputs/$name"
+            if [[ "$run" == 49701536198 ]]; then
+              # Preserve summary, figures and provenance, not raw data or giant histograms.
+              for f in summary.json replication_counts.csv checkpoint_manifest.json commit.txt stream.sha256 audit_result.txt control_counts.csv counts.csv; do
+                if [[ -f "download/$name/$f" ]]; then cp "download/$name/$f" "saved/outputs/$name/"; fi
+              done
+              find "download/$name" -maxdepth 1 -type f -name '*.png' -exec cp {} "saved/outputs/$name/" \;
+              test -s "saved/outputs/$name/summary.json"
+            else
+              # Analytical outputs only, no raw PGN, no source manuscripts.
+              find "download/$name" -maxdepth 1 -type f \( -name '*.csv' -o -name '*.json' -o -name '*.png' -o -name '*.txt' -o -name '*.sha256' \) ! -iname '*audit*pgn*' -exec cp {} "saved/outputs/$name/" \;
+            fi
+            test -n "$(find "saved/outputs/$name" -type f -print -quit)"
+          done
+          test "$(find saved/outputs -mindepth 1 -maxdepth 1 -type d | wc -l)" -eq 15
+          test "$(sha256sum saved/outputs/part-b-final-49742075811/part_b_frozen.json | cut -d' ' -f1)" = 78fcb0d070a730161ff6eb96f58ba3bd0db12b67bcfc1e2c541473d84d82ad9f
+          (cd saved && find . -type f -print0 | sort -z | xargs -0 sha256sum > /tmp/archive-sha256 && mv /tmp/archive-sha256 SHA256SUMS)
+      - name: Permanently archive outputs
+        run: |
+          git config user.name "Chess Research results bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch --orphan archive-parts-a-b-2026-12-16
+          git add -f saved/
+          git commit -m "Archive Parts A and B report, predictions, and successful analytical outputs"
+          git push origin HEAD:refs/heads/archive-parts-a-b-2026-12-16

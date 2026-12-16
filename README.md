@@ -1,32 +1,26 @@
 # Chess Research
 
-Independent replication and extension of a study of chess game termination using Lichess data.
+Independent replication and extension of chess game-termination research using the Lichess open database.
 
-- **A. Replication:** reconstruct selection counts, distributions, moments and drift–diffusion tests from the raw archive using independent code.
-- **B. Extension:** test distributional invariance, competing termination hazards, moving boundaries, jump processes and microscopic advantage dynamics.
-- **C. Publication:** develop an attributed original research paper with held-out validation, reproducibility and a literature audit.
+## Research status — December 16, 2026
 
-## Status
-Analytic zero-drift baseline independently derived. Initial parser, audit, and descriptive statistics code committed. Empirical replication is not established until the workflow completes and its outputs are compared with the source benchmarks. Full model fits, bootstraps and all figures remain outstanding.
+- **A. Replication:** completed November extraction and central descriptive/fit replication (95,146,393 raw games; one unresolved 28-game selection discrepancy).
+- **B. Model development:** closed as a discovery phase; competing-risk two-mode model selected, alternatives and negative results archived.
+- **C. External validation:** ready, not started at this snapshot; October retrospective transfer then untouched confirmation.
+- **D. Manuscript:** pending evidence and complete source attribution.
 
-## Run on GitHub
-[Chess replication workflow](https://github.com/IARNOUS/Chess-Research-/actions/workflows/replicate.yml): choose Run workflow, month 2026-11, optionally supply an independently verified SHA-256. The workflow first performs synthetic tests, then streams the complete archive, audits the first 20,000 games against python-chess, computes initial statistics and uploads aggregate artifacts. No raw archive is stored on GitHub. Inspect the logs and download artifacts under the run summary. A failed or incomplete run is not a replication.
+## Research archive
 
-## Run locally (Linux/WSL)
-Install a C++17 compiler, curl, zstd, Python 3.12 and dependencies:
-```bash
-python -m pip install -r requirements.txt
-bash scripts/run.sh 2026-11 out
-```
-The raw stream is not written to disk. A stable connection and sufficient runtime are required; GitHub-hosted jobs have a runtime limit. See [pipeline notes](docs/PIPELINE.md) for output definitions and checks.
+Start with the [consolidated Parts A–B research report](archive/PARTS_A_B_RESEARCH_REPORT.md). It records mathematical derivations, numerical comparisons, unsuccessful alternatives, provenance, limitations, and locked Part C criteria. The [chronological research log](docs/RESEARCH_LOG.md) and detailed method notes remain intact. See the [artifact index](archive/PARTS_A_B_ARTIFACTS.tsv), [frozen model](https://github.com/IARNOUS/Chess-Research-/tree/461bf82ff8bd2fcc0cff8dde7f9c80bef83a8f6d), and [permanent statistical checkpoints](https://github.com/IARNOUS/Chess-Research-/tree/175e276fcbc0aeb38c3dcd740acb1b6d8aebb3a7).
 
-## Research record
-- [Research log](docs/RESEARCH_LOG.md): source benchmarks, derivation, hypotheses and limitations.
-- [Parser](src/parse.cpp): streaming PGN aggregation.
-- [Audit](src/audit.py): independent legal-move PGN parser comparison.
-- [Theory](src/theory.py): analytic reference values.
-- [Analysis](src/analyze.py): initial empirical moments and plots.
-- [Synthetic tests](tests/check.py): selection and ply-count checks.
+## Part C protocol
+
+Read the [locked validation protocol](docs/PART_C_LOCK.md) and [455 frozen predictions](predictions/part_c_intervals.csv) before starting. Dispatch [staged extraction](https://github.com/IARNOUS/Chess-Research-/actions/workflows/staged.yml) with month **2026-10**, then [locked external evaluation](https://github.com/IARNOUS/Chess-Research-/actions/workflows/part-c-evaluate.yml) with the successful target run ID. Do not refit against the target or confuse training smoke tests with validation. One billion distinct games is a ceiling, not a target.
+
+## Reproduction
+
+See [staged archive](docs/STAGED_ARCHIVE.md), [checkpointing](docs/CHECKPOINTS.md), [extended extraction](docs/EXTENDED_EXTRACTION.md), [final model methods](docs/PART_B_FINAL_METHODS.md), and [literature audit](docs/LITERATURE_NOVELTY.md). The legacy [replication workflow](https://github.com/IARNOUS/Chess-Research-/actions/workflows/replicate.yml) is retained; staged extraction is preferred for new archives. Account-specific artifact storage costs are unverified.
 
 ## Data and attribution
-[Lichess open database](https://database.lichess.org/) (CC0), [November 2026 archive](https://database.lichess.org/standard/lichess_db_standard_rated_2026-11.pgn.zst). The supplied source manuscript is not redistributed; bibliographic attribution must be completed before publication. All source benchmarks are reported values, not results independently measured by us. This repository is public; avoid adding private manuscripts, personal information or unreviewed claims of novelty.
+
+[Lichess open database](https://database.lichess.org/) (CC0). The supplied predecessor manuscript is not redistributed; bibliographic attribution must be completed before publication. This repository is public. Results are exploratory until independent validation; no claim of established novelty, causal mechanism or a physical phase transition.
