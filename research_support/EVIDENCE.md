@@ -14,3 +14,14 @@ Snapshot: 2026-12-16. Source main commit [57776d84](https://github.com/IARNOUS/C
 | 455 locked interval rows | [CSV](https://github.com/IARNOUS/Chess-Research-/blob/57776d8498c784c32513abe30cdfe5b113687e85/predictions/part_c_intervals.csv) | Count inspected; no target data |
 
 Raw PGN and temporary range artifacts are not permanently backed up by this directory. Git commit links preserve provenance, but continued remote availability requires retaining the archive branches. Do not prune or rewrite them. The archive excludes large histograms from the consolidated output branch; see checkpoint branch and original workflow. The predecessor manuscript is intentionally not redistributed. Its bibliographic attribution remains pending.
+
+## December 16 — validation handoff update
+
+| Record | Permanent source | Status |
+|---|---|---|
+| November merged tables and exact distribution figures | [7a0348cc](https://github.com/IARNOUS/Emergent-Statistical-Structure-and-Competing-Termination-Dynamics-in-Chess/tree/7a0348cccd7137e0ffeba62ed92c8de7b32fc90f) | Workflow 49746278809 success; 42 files |
+| November supplemental metadata | [8088976f](https://github.com/IARNOUS/Emergent-Statistical-Structure-and-Competing-Termination-Dynamics-in-Chess/tree/8088976fe8faa888a0c4aec21e885f536993f93d) | Workflow 49746357200 success; archive exists |
+| October checkpoints | [5330558e](https://github.com/IARNOUS/Emergent-Statistical-Structure-and-Competing-Termination-Dynamics-in-Chess/tree/5330558e24e6bff6bd248a0eea0732d93384d574) | 48 parts; 95,395,628 raw games; extraction success |
+| Part C status and provenance | [Validation workspace](PART_C_WORKSPACE.md) | Evaluation underway at snapshot; no outcomes inspected |
+
+The November workflows verified their internal integrity gates; this documentation pass inspected metadata and branch trees, not independently every byte. October outcome tables remain unexamined by the documentation agent.

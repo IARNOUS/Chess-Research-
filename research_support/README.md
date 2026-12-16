@@ -7,6 +7,7 @@ This directory is the documentation and visualization workspace. It is separate 
 - [Executive research brief](reports/2026-12-16_discovery_brief.md)
 - [Figure atlas](FIGURES.md)
 - [Evidence and preservation register](EVIDENCE.md)
+- [Part C validation workspace](PART_C_WORKSPACE.md)
 - [Part C reporting template](reports/PART_C_REPORT_TEMPLATE.md)
 - [Original consolidated Parts A–B report](../archive/PARTS_A_B_RESEARCH_REPORT.md)
 - [Chronological research log](../docs/RESEARCH_LOG.md)
@@ -22,7 +23,7 @@ When a new run completes, first verify successful status and source artifact ide
 
 ## Reproducible distribution plotting
 
-See [checkpoint distribution reproduction](DISTRIBUTION_REPRODUCTION.md) for the read-only plotting script, exact count outputs and integrity checks. Full archive execution is still pending.
+See [checkpoint distribution reproduction](DISTRIBUTION_REPRODUCTION.md) for the read-only plotting script, exact count outputs and integrity checks. November execution completed successfully; see the [exact distribution archive](https://github.com/IARNOUS/Emergent-Statistical-Structure-and-Competing-Termination-Dynamics-in-Chess/tree/7a0348cccd7137e0ffeba62ed92c8de7b32fc90f/paper-data/distributions).
 
 ## Time-critical preservation
 

@@ -24,3 +24,7 @@ All tables reconcile to the extended six-control eligible histogram cohort, with
 Keep immutable source checkpoints and all model outputs, original source digest, code commit, source run, extraction/filter schema, count reconciliation, training/validation split and negative results. Before each temporary artifact expires, preserve its approved aggregate outputs and verify branch existence and checksum manifest. Do not inspect held-out target outcomes outside the locked validation protocol; archive its original evaluator outputs after the research agent releases them.
 
 A truly permanent raw archive requires separate user-controlled storage; Git branches are for reduced statistics, not 30 GB raw files. If the supplemental workflow is not run before expiry, recovering its new fields would require rereading the original archive. Current status: workflow definitions committed; aggregate preservation triggered by push, supplemental replay triggered by the follow-up workflow-definition push. Do not treat unexecuted extraction as results.
+
+## Handoff update — December 16, 16:44 UTC
+
+Both November preservation workflows completed successfully; see [evidence register](EVIDENCE.md). October extraction is complete; its 48-part checkpoint is permanent and its locked evaluation is running. See [Part C workspace](PART_C_WORKSPACE.md) for target source, expirations and the separate input-copy workflow. No October exploratory analysis was performed in this documentation pass.

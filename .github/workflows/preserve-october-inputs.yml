@@ -1,0 +1,61 @@
+name: Preserve October validation inputs
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/preserve-october-inputs.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: documentation-october-inputs
+  cancel-in-progress: false
+jobs:
+  preserve:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      SOURCE_RUN: '49744959442'
+      SOURCE_ARTIFACT: '16986675036'
+    steps:
+      - uses: actions/checkout@v4
+      - name: Restore aggregate inputs without analysis
+        run: |
+          set -euo pipefail
+          mkdir -p validation-inputs/replication validation-inputs/source_plan
+          test "$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$SOURCE_RUN" --jq .conclusion)" = success
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$SOURCE_ARTIFACT" > validation-inputs/artifact_metadata.json
+          test "$(jq -r .name validation-inputs/artifact_metadata.json)" = "replication-$SOURCE_RUN"
+          gh run download "$SOURCE_RUN" --repo "$GITHUB_REPOSITORY" --name "replication-$SOURCE_RUN" --dir restored
+          find restored -type f -printf '%P\n' | sort > validation-inputs/artifact_file_inventory.txt
+          for f in restored/*; do
+            test -f "$f" || continue
+            case "$(basename "$f")" in
+              audit.pgn|audit.tsv|*.pgn|*.pgn.zst|*player*) continue ;;
+              *.csv) gzip -n -c "$f" > "validation-inputs/replication/$(basename "$f").gz" ;;
+              *.json|*.png|*.txt|tags.tsv|stream.sha256) cp "$f" validation-inputs/replication/ ;;
+            esac
+          done
+          for f in hist.csv extended_hist.csv counts.csv control_counts.csv; do
+            test -s "validation-inputs/replication/$f.gz"
+          done
+          test "$(cut -d' ' -f1 validation-inputs/replication/stream.sha256)" = 043906ebfade1bfeb7c00087590fac505370936c028525e4722e2dbd4986ae86
+          test "$(jq -r .total validation-inputs/replication/checkpoint_manifest.json)" = 95395628
+          test "$(jq -r .parts validation-inputs/replication/checkpoint_manifest.json)" = 48
+          test "$(jq -r .source validation-inputs/replication/checkpoint_manifest.json)" = "https://database.lichess.org/standard/lichess_db_standard_rated_2026-10.pgn.zst"
+          gh run download "$SOURCE_RUN" --repo "$GITHUB_REPOSITORY" --name archive-plan --dir validation-inputs/source_plan
+          gh api --paginate "repos/$GITHUB_REPOSITORY/actions/runs/$SOURCE_RUN/artifacts?per_page=100" --jq '.artifacts[] | {id,name,size_in_bytes,expired,expires_at,digest}' | jq -s . > validation-inputs/source_artifacts.json
+          git rev-parse HEAD > validation-inputs/documentation_commit.txt
+      - name: Commit verbatim aggregate archive on dedicated branch
+        run: |
+          set -euo pipefail
+          (cd validation-inputs && find . -type f -print0 | sort -z | xargs -0 sha256sum > /tmp/validation-sums && mv /tmp/validation-sums SHA256SUMS)
+          git config user.name "Chess Research archive bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          export GIT_INDEX_FILE="$(mktemp -u)"
+          git read-tree --empty
+          git add -f validation-inputs/
+          tree=$(git write-tree)
+          commit=$(git commit-tree "$tree" -m "Preserve October locked validation aggregate inputs without analysis")
+          git push origin "$commit:refs/heads/paper-data-october-$GITHUB_RUN_ID"

@@ -1,4 +1,4 @@
-# Chess Research
+# Emergent Statistical Structure and Competing Termination Dynamics in Chess
 
 Independent replication and extension of chess game-termination research using the Lichess open database.
 
@@ -6,7 +6,7 @@ Independent replication and extension of chess game-termination research using t
 
 - **A. Replication:** completed November extraction and central descriptive/fit replication (95,146,393 raw games; one unresolved 28-game selection discrepancy).
 - **B. Model development:** closed as a discovery phase; competing-risk two-mode model selected, alternatives and negative results archived.
-- **C. External validation:** ready, not started at this snapshot; October retrospective transfer then untouched confirmation.
+- **C. External validation:** October extraction complete (95,395,628 raw games); locked retrospective evaluation running at this snapshot; untouched confirmation still pending. See [Part C workspace](research_support/PART_C_WORKSPACE.md).
 - **D. Manuscript:** pending evidence and complete source attribution.
 
 ## Research archive
@@ -15,7 +15,7 @@ Start with the [consolidated Parts A–B research report](archive/PARTS_A_B_RESE
 
 ## Part C protocol
 
-Read the [locked validation protocol](docs/PART_C_LOCK.md) and [455 frozen predictions](predictions/part_c_intervals.csv) before starting. Dispatch [staged extraction](https://github.com/IARNOUS/Chess-Research-/actions/workflows/staged.yml) with month **2026-10**, then [locked external evaluation](https://github.com/IARNOUS/Chess-Research-/actions/workflows/part-c-evaluate.yml) with the successful target run ID. Do not refit against the target or confuse training smoke tests with validation. One billion distinct games is a ceiling, not a target.
+Read the [locked validation protocol](docs/PART_C_LOCK.md) and [455 frozen predictions](predictions/part_c_intervals.csv) before starting. October extraction and evaluation are already dispatched; for reproduction, dispatch [staged extraction](https://github.com/IARNOUS/Chess-Research-/actions/workflows/staged.yml) with month **2026-10**, then [locked external evaluation](https://github.com/IARNOUS/Chess-Research-/actions/workflows/part-c-evaluate.yml) with the successful target run ID. Do not refit against the target or confuse training smoke tests with validation. One billion distinct games is a ceiling, not a target.
 
 ## Reproduction
 
@@ -28,3 +28,6 @@ See [staged archive](docs/STAGED_ARCHIVE.md), [checkpointing](docs/CHECKPOINTS.m
 ## Documentation and visualization desk
 
 See [research support](research_support/README.md), the [figure atlas](research_support/FIGURES.md), and [evidence register](research_support/EVIDENCE.md). These are documentation derivatives; research code, frozen predictions, and checkpoint paths remain unchanged.
+
+
+Permanent paper data: [November merged tables and figures](https://github.com/IARNOUS/Emergent-Statistical-Structure-and-Competing-Termination-Dynamics-in-Chess/tree/7a0348cccd7137e0ffeba62ed92c8de7b32fc90f/paper-data), [November supplemental metadata](https://github.com/IARNOUS/Emergent-Statistical-Structure-and-Competing-Termination-Dynamics-in-Chess/tree/8088976fe8faa888a0c4aec21e885f536993f93d/supplement), and [October checkpoint archive](https://github.com/IARNOUS/Emergent-Statistical-Structure-and-Competing-Termination-Dynamics-in-Chess/tree/5330558e24e6bff6bd248a0eea0732d93384d574). Two distinct monthly archives represent 190,542,021 raw games.
