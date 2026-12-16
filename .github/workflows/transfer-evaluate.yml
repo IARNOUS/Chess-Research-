@@ -50,6 +50,12 @@ jobs:
           run-id: '49736277443'
           github-token: ${{ secrets.GITHUB_TOKEN }}
           path: frozen
+      - uses: actions/download-artifact@v4
+        with:
+          name: november-termination-49736277443
+          run-id: '49736277443'
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: november_termination
       - name: Evaluate locked predictions without refitting
         run: |
           printf '%s  frozen/frozen_models.json\n' "$FROZEN_SHA" | sha256sum -c -
@@ -62,6 +68,7 @@ jobs:
           PY
           python tests/test_transfer.py
           python src/transfer.py evaluate target results --frozen frozen/frozen_models.json
+          python src/structural_transfer.py target frozen/frozen_models.json november_termination/termination_cells.csv results
           cp frozen/frozen_models.json target/checkpoint_manifest.json target/commit.txt results/
           git rev-parse HEAD > results/analysis_commit.txt
       - uses: actions/upload-artifact@v4
