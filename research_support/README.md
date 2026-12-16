@@ -32,3 +32,5 @@ See [data preservation plan](DATA_PRESERVATION.md) for the aggregate archive rec
 ## Completed results
 
 [Consolidated results index](RESULTS_INDEX.md) links original outputs, the October locked evaluation and the subsequent exploratory Model B development separately.
+
+[Final Model B handoff](reports/2026-12-16_model_b_frozen.md) · [Completed two-month atlas](reports/2026-12-16_cross_month_comparison.md).

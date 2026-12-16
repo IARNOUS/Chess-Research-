@@ -40,3 +40,7 @@ The November paper archive [7a0348cc](https://github.com/IARNOUS/Emergent-Statis
 ## Completed evaluation and preservation update
 
 October evaluation and input archive workflows succeeded. [October report](reports/2026-12-16_october_validation.md): all six primary criteria passed, secondary directional forecast failed. [Permanent input archive](https://github.com/IARNOUS/Emergent-Statistical-Structure-and-Competing-Termination-Dynamics-in-Chess/tree/f18d950370d8357e4ff4552ef19f743746c5e580). A separate [Model B development run](reports/2026-12-16_model_b_development.md) used both months; untouched confirmation remains pending. The earlier text records the pre-result snapshot.
+
+## Final Model B handoff
+
+See [final Model B report](reports/2026-12-16_model_b_frozen.md) and [locked September protocol](../docs/MODEL_B_LOCK.md). Original A remains frozen. The B freeze and training-only smoke succeeded, and the September extraction run is queued at inspection. Do not interpret training verification as September confirmation.

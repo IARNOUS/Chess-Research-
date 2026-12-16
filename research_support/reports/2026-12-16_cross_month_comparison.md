@@ -14,4 +14,16 @@ Matched cross-month comparisons: duration PMF, survival, standardized CDF, share
 
 Legacy duration cohort: 3+0, decisive normal board endings, strict absolute Elo gap below 400; near-equal subset below 50. Favorite/upset uses raw signed gap bins [−200,−50) and [50,200), not matched or color-adjusted. Minimum 2,400 observations in each displayed group. Durations are plies. The pooled cohort is formed by summing counts, not averaging monthly probability distributions. Matched distribution distances use the full integer support, without inferential significance claims. Termination composition uses the extended selected-control histogram denominator, not the legacy board-only denominator. Interval plots use the 450 locked common cells, November held-rating and October frozen predictions, which are different fit protocols; no refit. Missing support is not imputed.
 
-Execution status: workflow definition and figure plan committed; verify run and permanent result branch before treating the plots as generated.
+Execution status: completed successfully, permanent archive verified.
+
+
+## Completed two-month atlas
+
+[Permanent atlas](https://github.com/IARNOUS/Emergent-Statistical-Structure-and-Competing-Termination-Dynamics-in-Chess/tree/509d6f5c1cda89d1ab403a64014820050790874a/month-figures) · [provenance](https://github.com/IARNOUS/Emergent-Statistical-Structure-and-Competing-Termination-Dynamics-in-Chess/blob/509d6f5c1cda89d1ab403a64014820050790874a/month-figures/provenance.json) · [checksums](https://github.com/IARNOUS/Emergent-Statistical-Structure-and-Competing-Termination-Dynamics-in-Chess/blob/509d6f5c1cda89d1ab403a64014820050790874a/month-figures/SHA256SUMS). Run 49862955850 succeeded; 25 plots in PNG and SVG plus underlying CSVs. Verified legacy decisive-board counts: November 10,661,834; October 10,859,218; pooled 21,521,052. Raw count 190,542,021 is not the plot denominator.
+
+| Group | Permanent folder |
+|---|---|
+| November | [Five plots and exact counts](https://github.com/IARNOUS/Emergent-Statistical-Structure-and-Competing-Termination-Dynamics-in-Chess/tree/509d6f5c1cda89d1ab403a64014820050790874a/month-figures/november) |
+| October | [Five plots and exact counts](https://github.com/IARNOUS/Emergent-Statistical-Structure-and-Competing-Termination-Dynamics-in-Chess/tree/509d6f5c1cda89d1ab403a64014820050790874a/month-figures/october) |
+| Pooled | [Five plots and exact counts](https://github.com/IARNOUS/Emergent-Statistical-Structure-and-Competing-Termination-Dynamics-in-Chess/tree/509d6f5c1cda89d1ab403a64014820050790874a/month-figures/pooled) |
+| Direct comparison | [Ten plots and comparison tables](https://github.com/IARNOUS/Emergent-Statistical-Structure-and-Competing-Termination-Dynamics-in-Chess/tree/509d6f5c1cda89d1ab403a64014820050790874a/month-figures/cross_month) |

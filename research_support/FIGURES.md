@@ -101,3 +101,42 @@ Sources and scope: [October report](reports/2026-12-16_october_validation.md), [
 ## Monthly and combined atlas
 
 [October, November and pooled comparison report](reports/2026-12-16_cross_month_comparison.md) — new archival plotting workflow, with exact data and common-support comparisons.
+
+## Completed two-month atlas
+
+[Permanent atlas](https://github.com/IARNOUS/Emergent-Statistical-Structure-and-Competing-Termination-Dynamics-in-Chess/tree/509d6f5c1cda89d1ab403a64014820050790874a/month-figures) · [provenance](https://github.com/IARNOUS/Emergent-Statistical-Structure-and-Competing-Termination-Dynamics-in-Chess/blob/509d6f5c1cda89d1ab403a64014820050790874a/month-figures/provenance.json) · [checksums](https://github.com/IARNOUS/Emergent-Statistical-Structure-and-Competing-Termination-Dynamics-in-Chess/blob/509d6f5c1cda89d1ab403a64014820050790874a/month-figures/SHA256SUMS). Run 49862955850 succeeded; 25 plots in PNG and SVG plus underlying CSVs. Verified legacy decisive-board counts: November 10,661,834; October 10,859,218; pooled 21,521,052. Raw count 190,542,021 is not the plot denominator.
+
+| Group | Permanent folder |
+|---|---|
+| November | [Five plots and exact counts](https://github.com/IARNOUS/Emergent-Statistical-Structure-and-Competing-Termination-Dynamics-in-Chess/tree/509d6f5c1cda89d1ab403a64014820050790874a/month-figures/november) |
+| October | [Five plots and exact counts](https://github.com/IARNOUS/Emergent-Statistical-Structure-and-Competing-Termination-Dynamics-in-Chess/tree/509d6f5c1cda89d1ab403a64014820050790874a/month-figures/october) |
+| Pooled | [Five plots and exact counts](https://github.com/IARNOUS/Emergent-Statistical-Structure-and-Competing-Termination-Dynamics-in-Chess/tree/509d6f5c1cda89d1ab403a64014820050790874a/month-figures/pooled) |
+| Direct comparison | [Ten plots and comparison tables](https://github.com/IARNOUS/Emergent-Statistical-Structure-and-Competing-Termination-Dynamics-in-Chess/tree/509d6f5c1cda89d1ab403a64014820050790874a/month-figures/cross_month) |
+
+## Final frozen Model B figures
+
+### Final B development MAE
+
+![Final B development MAE](figures/20_model_b_final_mae.svg)
+
+### Mark gain
+
+![Mark gain](figures/21_model_b_mark_gain.svg)
+
+### Selection trade-off
+
+![Selection trade-off](figures/22_model_b_selection.svg)
+
+### Termination gain decomposition
+
+![Termination gain decomposition](figures/23_model_b_termination_gain.svg)
+
+### Frozen comparative forecasts
+
+![Frozen comparative forecasts](figures/24_frozen_ab_predictions.svg)
+
+### High-rating directional forecasts
+
+![High-rating directional forecasts](figures/25_frozen_directional_forecasts.svg)
+
+See [final Model B handoff](reports/2026-12-16_model_b_frozen.md) for provenance. Forecast figures contain no September outcomes.

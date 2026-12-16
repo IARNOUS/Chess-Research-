@@ -31,3 +31,12 @@ The November workflows verified their internal integrity gates; this documentati
 - [October input archive](https://github.com/IARNOUS/Emergent-Statistical-Structure-and-Competing-Termination-Dynamics-in-Chess/tree/f18d950370d8357e4ff4552ef19f743746c5e580), successful preservation run 49850160426; checksum manifest present.
 - [October original evaluator outputs](https://github.com/IARNOUS/Emergent-Statistical-Structure-and-Competing-Termination-Dynamics-in-Chess/tree/27f8c05a845a85a9ecf3ced5d8dd9f774defdbf2), run 49849866231; primary pass, secondary directional fail.
 - [Model B development outputs](https://github.com/IARNOUS/Emergent-Statistical-Structure-and-Competing-Termination-Dynamics-in-Chess/tree/247d849d50794718380cfb74dfb70d07f383c54a), run 49855300090; exploratory two-month candidate fits, no confirmation claim.
+
+## Final B and comparative atlas
+
+- [Structured residual](https://github.com/IARNOUS/Emergent-Statistical-Structure-and-Competing-Termination-Dynamics-in-Chess/tree/a57ae68533ee60621a6de2b20849900c6e1e45b9), run 49865911856.
+- [Termination tilt](https://github.com/IARNOUS/Emergent-Statistical-Structure-and-Competing-Termination-Dynamics-in-Chess/tree/f8132bea97133db01c937839d59fc388e9b2ef99), run 49866123513.
+- [Anisotropic selection](https://github.com/IARNOUS/Emergent-Statistical-Structure-and-Competing-Termination-Dynamics-in-Chess/tree/4b336be175fc3d85b0ef73b1eb88a3bcf2ee766d), run 49867064308.
+- [Frozen B](https://github.com/IARNOUS/Emergent-Statistical-Structure-and-Competing-Termination-Dynamics-in-Chess/tree/601e5dd1d9c031bd7b5401ff32f2265fc890bb8c), run 49867580233; training smoke 49867747448 succeeded. Main copies of predictions and selection match frozen copies; parameter hash reported by verification workflow.
+- [Monthly atlas](https://github.com/IARNOUS/Emergent-Statistical-Structure-and-Competing-Termination-Dynamics-in-Chess/tree/509d6f5c1cda89d1ab403a64014820050790874a/month-figures), run 49862955850 succeeded; 25 plots, count tables and checksums.
+- [September extraction](https://github.com/IARNOUS/Emergent-Statistical-Structure-and-Competing-Termination-Dynamics-in-Chess/actions/runs/49868527002) queued at inspection; no target results read.

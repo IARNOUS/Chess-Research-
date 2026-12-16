@@ -6,7 +6,7 @@ Independent replication and extension of chess game-termination research using t
 
 - **A. Replication:** completed November extraction and central descriptive/fit replication (95,146,393 raw games; one unresolved 28-game selection discrepancy).
 - **B. Model development:** closed as a discovery phase; competing-risk two-mode model selected, alternatives and negative results archived.
-- **C. External validation:** October extraction complete (95,395,628 raw games); locked retrospective evaluation passed all six primary criteria, but failed the secondary directional forecast; untouched confirmation still pending. Model B two-month development is exploratory. See [Part C workspace](research_support/PART_C_WORKSPACE.md).
+- **C. External validation:** October extraction complete (95,395,628 raw games); locked retrospective evaluation passed all six primary criteria, but failed the secondary directional forecast; untouched confirmation still pending. Model B two-month development completed; final parameters and 455 comparative forecasts frozen and software-verified before September extraction. September confirmation pending. See [Part C workspace](research_support/PART_C_WORKSPACE.md).
 - **D. Manuscript:** pending evidence and complete source attribution.
 
 ## Research archive
@@ -33,3 +33,8 @@ See [research support](research_support/README.md), the [figure atlas](research_
 Permanent paper data: [November merged tables and figures](https://github.com/IARNOUS/Emergent-Statistical-Structure-and-Competing-Termination-Dynamics-in-Chess/tree/7a0348cccd7137e0ffeba62ed92c8de7b32fc90f/paper-data), [November supplemental metadata](https://github.com/IARNOUS/Emergent-Statistical-Structure-and-Competing-Termination-Dynamics-in-Chess/tree/8088976fe8faa888a0c4aec21e885f536993f93d/supplement), and [October checkpoint archive](https://github.com/IARNOUS/Emergent-Statistical-Structure-and-Competing-Termination-Dynamics-in-Chess/tree/5330558e24e6bff6bd248a0eea0732d93384d574). Two distinct monthly archives represent 190,542,021 raw games.
 
 [Consolidated results index](research_support/RESULTS_INDEX.md) · [October validation report](research_support/reports/2026-12-16_october_validation.md) · [Model B development report](research_support/reports/2026-12-16_model_b_development.md).
+
+
+## Final Model B and September confirmation
+
+[Authoritative October/Model B research report](archive/OCTOBER_MODEL_B_RESEARCH_REPORT.md) · [Computational artifact index](archive/OCTOBER_MODEL_B_ARTIFACTS.tsv) · [Final Model B documentation](research_support/reports/2026-12-16_model_b_frozen.md) · [455 comparative forecasts](archive/model_b_v1_predictions.csv) · [Locked B protocol](docs/MODEL_B_LOCK.md) · [Permanent monthly figure atlas](https://github.com/IARNOUS/Emergent-Statistical-Structure-and-Competing-Termination-Dynamics-in-Chess/tree/509d6f5c1cda89d1ab403a64014820050790874a/month-figures). Model A remains unchanged. Software verification is not external validation.

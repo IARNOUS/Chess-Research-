@@ -8,8 +8,16 @@
 | October locked Model A | [Part C report](reports/2026-12-16_october_validation.md) | [Evaluator outputs](https://github.com/IARNOUS/Emergent-Statistical-Structure-and-Competing-Termination-Dynamics-in-Chess/tree/27f8c05a845a85a9ecf3ced5d8dd9f774defdbf2/results) |
 | October input archive | [Workspace](PART_C_WORKSPACE.md) | [Merged inputs](https://github.com/IARNOUS/Emergent-Statistical-Structure-and-Competing-Termination-Dynamics-in-Chess/tree/f18d950370d8357e4ff4552ef19f743746c5e580/validation-inputs) |
 | Model B development | [Candidate comparison](reports/2026-12-16_model_b_development.md) | [All CV and candidate parameters](https://github.com/IARNOUS/Emergent-Statistical-Structure-and-Competing-Termination-Dynamics-in-Chess/tree/247d849d50794718380cfb74dfb70d07f383c54a/results) |
-| September confirmation | Pending | No results archived at this snapshot |
+| Structured residual development | [Authoritative research report](../archive/OCTOBER_MODEL_B_RESEARCH_REPORT.md) | [All fits](https://github.com/IARNOUS/Emergent-Statistical-Structure-and-Competing-Termination-Dynamics-in-Chess/tree/a57ae68533ee60621a6de2b20849900c6e1e45b9) |
+| Termination tilt | [Authoritative research report](../archive/OCTOBER_MODEL_B_RESEARCH_REPORT.md) | [All fits](https://github.com/IARNOUS/Emergent-Statistical-Structure-and-Competing-Termination-Dynamics-in-Chess/tree/f8132bea97133db01c937839d59fc388e9b2ef99) |
+| Anisotropic refinement | [Final Model B handoff](reports/2026-12-16_model_b_frozen.md) | [All candidates](https://github.com/IARNOUS/Emergent-Statistical-Structure-and-Competing-Termination-Dynamics-in-Chess/tree/4b336be175fc3d85b0ef73b1eb88a3bcf2ee766d) |
+| Frozen Model B | [Final Model B handoff](reports/2026-12-16_model_b_frozen.md) | [Frozen parameters and predictions](https://github.com/IARNOUS/Emergent-Statistical-Structure-and-Competing-Termination-Dynamics-in-Chess/tree/601e5dd1d9c031bd7b5401ff32f2265fc890bb8c) |
+| Two-month figures | [Comparison report](reports/2026-12-16_cross_month_comparison.md) | [Permanent atlas](https://github.com/IARNOUS/Emergent-Statistical-Structure-and-Competing-Termination-Dynamics-in-Chess/tree/509d6f5c1cda89d1ab403a64014820050790874a/month-figures) |
+| September confirmation | [Locked protocol](../docs/MODEL_B_LOCK.md) | [Extraction run](https://github.com/IARNOUS/Emergent-Statistical-Structure-and-Competing-Termination-Dynamics-in-Chess/actions/runs/49868527002); no results inspected |
 
 Use pinned source commits for reproducibility. Original source and results branches must not be deleted. This index does not claim permanent raw PGN storage.
 
 [Monthly and combined comparison atlas](reports/2026-12-16_cross_month_comparison.md).
+
+
+[Complete October/Model B computational artifact index](../archive/OCTOBER_MODEL_B_ARTIFACTS.tsv).
