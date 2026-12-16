@@ -1,0 +1,71 @@
+name: Frozen cross-month evaluation
+on:
+  workflow_dispatch:
+    inputs:
+      target_run:
+        description: Successful staged extraction run ID for unseen archive
+        required: true
+      target_month:
+        description: Target archive month (YYYY-MM)
+        required: true
+        default: '2026-10'
+      frozen_sha256:
+        description: SHA256 of the locked November frozen_models.json
+        required: true
+permissions:
+  actions: read
+  contents: read
+jobs:
+  evaluate:
+    runs-on: ubuntu-latest
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      TARGET_RUN: ${{ inputs.target_run }}
+      TARGET_MONTH: ${{ inputs.target_month }}
+      FROZEN_SHA: ${{ inputs.frozen_sha256 }}
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - name: Verify successful target extraction
+        run: |
+          [[ "$TARGET_RUN" =~ ^[0-9]+$ ]]
+          [[ "$TARGET_MONTH" =~ ^[0-9]{4}-[0-9]{2}$ ]]
+          [[ "$TARGET_MONTH" != "2026-11" ]]
+          [[ "$FROZEN_SHA" =~ ^[0-9a-f]{64}$ ]]
+          test "$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$TARGET_RUN" --jq '.conclusion')" = success
+      - uses: actions/download-artifact@v4
+        with:
+          name: replication-${{ inputs.target_run }}
+          run-id: ${{ inputs.target_run }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: target
+      - uses: actions/download-artifact@v4
+        with:
+          name: november-transfer-49736277443
+          run-id: '49736277443'
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: frozen
+      - name: Evaluate locked predictions without refitting
+        run: |
+          printf '%s  frozen/frozen_models.json\n' "$FROZEN_SHA" | sha256sum -c -
+          python - <<'PY'
+          import json,os
+          m=json.load(open('target/checkpoint_manifest.json'))
+          assert m['source'].endswith('_'+os.environ['TARGET_MONTH']+'.pgn.zst')
+          assert m['total']>0 and m['parts']>0
+          assert open('target/audit_result.txt').read().strip()=='Parser audit passed: 20000 games'
+          PY
+          python tests/test_transfer.py
+          python src/transfer.py evaluate target results --frozen frozen/frozen_models.json
+          cp frozen/frozen_models.json target/checkpoint_manifest.json target/commit.txt results/
+          git rev-parse HEAD > results/analysis_commit.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: transfer-${{ inputs.target_month }}-${{ github.run_id }}
+          path: results/
+          retention-days: 90

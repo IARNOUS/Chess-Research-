@@ -1,0 +1,40 @@
+name: Preserve November analysis
+on:
+  workflow_run:
+    workflows: ["November empirical analysis"]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  actions: read
+  contents: write
+jobs:
+  preserve:
+    if: github.event_name == 'workflow_dispatch' || (github.event.workflow_run.id == 49736277443 && github.event.workflow_run.head_repository.full_name == github.repository)
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      SOURCE_RUN: '49736277443'
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download completed analysis results
+        run: |
+          mkdir -p saved
+          for mode in fit coupling stage termination transfer; do
+            name="november-$mode-$SOURCE_RUN"
+            if gh api "repos/$GITHUB_REPOSITORY/actions/runs/$SOURCE_RUN/artifacts?per_page=100" --jq '.artifacts[] | select(.expired == false) | .name' | grep -Fxq "$name"; then
+              gh run download "$SOURCE_RUN" --repo "$GITHUB_REPOSITORY" --name "$name" --dir "saved/$mode"
+              test -s "saved/$mode/checkpoint_manifest.json"
+            fi
+          done
+          test -d saved/coupling
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$SOURCE_RUN/jobs?per_page=100" --jq '[.jobs[] | {name,conclusion,completed_at}]' > saved/job_status.json
+      - name: Persist results without raw game data
+        run: |
+          git config user.name "Chess Research results bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch --orphan "results-november-$SOURCE_RUN"
+          # switch --orphan deletes tracked files only; downloaded results are untracked.
+          git add -f saved/
+          git commit -m "Preserve November discovery results and candidate model parameters"
+          git push origin "HEAD:refs/heads/results-november-$SOURCE_RUN"
