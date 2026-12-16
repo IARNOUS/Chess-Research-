@@ -1,0 +1,40 @@
+{
+  "months": {
+    "november": {
+      "checkpoint_commit": "175e276fcbc0aeb38c3dcd740acb1b6d8aebb3a7",
+      "receipt": {
+        "compressed_sha256": "6e38c29d29932374257debcf3cf8aab1c19d4aa4f5cccb798a370b9771530774",
+        "parts": 48,
+        "reference_checksum_verified": false,
+        "source": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-11.pgn.zst",
+        "total": 95146393
+      },
+      "verified_legacy_count": 10661834
+    },
+    "october": {
+      "checkpoint_commit": "5330558e24e6bff6bd248a0eea0732d93384d574",
+      "receipt": {
+        "compressed_sha256": "043906ebfade1bfeb7c00087590fac505370936c028525e4722e2dbd4986ae86",
+        "parts": 48,
+        "reference_checksum_verified": false,
+        "source": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-10.pgn.zst",
+        "total": 95395628
+      },
+      "verified_legacy_count": 10859218
+    }
+  },
+  "raw_total": 190542021,
+  "pooled_status": "descriptive counts summed across months, not independent validation",
+  "minimum_per_group": 2400,
+  "interval_matched_cells": 450,
+  "interval_locked_cells": 455,
+  "interval_sources": {
+    "november": "461bf82ff8bd2fcc0cff8dde7f9c80bef83a8f6d",
+    "october": "27f8c05a845a85a9ecf3ced5d8dd9f774defdbf2"
+  },
+  "merged_sources": {
+    "november": "7a0348cccd7137e0ffeba62ed92c8de7b32fc90f",
+    "october": "f18d950370d8357e4ff4552ef19f743746c5e580"
+  },
+  "status": "post-validation descriptive comparison; no fit; no inference about independent players"
+}
