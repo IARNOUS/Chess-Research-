@@ -1,0 +1,35 @@
+{
+  "nov": {
+    "receipt": {
+      "compressed_sha256": "6e38c29d29932374257debcf3cf8aab1c19d4aa4f5cccb798a370b9771530774",
+      "parts": 48,
+      "reference_checksum_verified": false,
+      "source": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-11.pgn.zst",
+      "total": 95146393
+    },
+    "extended_hist_sha256": "b30548367b9d3d663d811fab41374769b7bde2051ebb61d756d6b6fd93fe8bd6",
+    "near_equal_positive_games": 49059269
+  },
+  "oct": {
+    "receipt": {
+      "compressed_sha256": "043906ebfade1bfeb7c00087590fac505370936c028525e4722e2dbd4986ae86",
+      "parts": 48,
+      "reference_checksum_verified": false,
+      "source": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-10.pgn.zst",
+      "total": 95395628
+    },
+    "extended_hist_sha256": "92f18ffbd83493c5c619f3ceef8e5d610578de41526141d6a2b65a52cea47442",
+    "near_equal_positive_games": 49690723
+  },
+  "sep": {
+    "receipt": {
+      "compressed_sha256": "1de8eb64fed443f4be310c779e8d60a13bcfc6e3b104bcb39a018eb056edec89",
+      "parts": 45,
+      "reference_checksum_verified": false,
+      "source": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-09.pgn.zst",
+      "total": 89616462
+    },
+    "extended_hist_sha256": "3a4cc3410f67d19f6e3ec7f8ec0cbd5821535a014d41a0a2cc56244d9de37bf2",
+    "near_equal_positive_games": 47305189
+  }
+}

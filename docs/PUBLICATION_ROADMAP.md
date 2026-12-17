@@ -4,10 +4,10 @@ Status: 16 December 2026. This is a proposed research program, not an acceptance
 
 ## E — Statistical-physics contribution
 - [x] E1 initial quantitative scaling diagnostics: held-out control/rating response, matched near-equal duration shape; see [Phase E1 report](../research_support/phase_e/REPORT.md). Results support approximate duration shape, not a universal skill-response function.
-- [ ] E1 extension: use existing full extended histograms to examine duration scaling across time controls and termination categories; compare fixed vs predicted target moments; validate any new claims on an untouched archive or clearly label as exploratory.
+- [x] E1 extension: [three-month duration-shape hierarchy](../research_support/phase_e_extension/REPORT.md) across six controls and five causes; oracle vs predictive comparisons; no new independent holdout.
 - [ ] E2: independently verify mathematical first-passage restrictions and priority. Initial algebraic derivative/series and exact-duration skew checks completed in E1; investigate conditional selection, unknown latent drift and opening shifts.
-- [ ] E3: replicate matched finite-gap decomposition on October and September in the same locked windows, across all controls/bands; record coverage, signs and weighting.
-- [ ] E4: diagram supported statistical crossover regimes, not a thermodynamic phase transition.
+- [x] E3: matched finite-gap decomposition replicated across three months; common gap support, fixed November weights and thresholds 10/25/50. The selected 3+0 crossover repeats; global term stability is limited.
+- [x] E4 initial: common-support statistical crossover map, preserving variable signs and unsupported cells; no thermodynamic phase transition claim.
 
 ## F — Robustness
 - [ ] Repeated-player dependence: manageable raw-game sample with anonymized player IDs, dyadic or block uncertainty as appropriate. Aggregate histograms cannot solve this.
