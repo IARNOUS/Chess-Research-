@@ -1,0 +1,11 @@
+stage,count
+all,89616462
+no_bots,89181891
+no_tournaments,81842425
+normal_or_time,81608468
+180+0,14808369
+board,10808280
+decisive,10312809
+gap_lt_400,10294605
+missing_ratings_180+0,0
+unknown_result_in_gap,0
