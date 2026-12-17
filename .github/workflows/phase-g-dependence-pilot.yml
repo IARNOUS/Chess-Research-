@@ -1,0 +1,63 @@
+name: Phase G — bounded September player-dependence pilot
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  prefix:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Prepare and test
+        run: |
+          set -euo pipefail
+          python -m pip install numpy pandas
+          command -v zstd
+          g++ -std=c++17 -O3 research_support/phase_g/dependence_sample.cpp -o /tmp/sample
+          python research_support/phase_f/dyadic_uncertainty.py --test
+      - name: Retrieve only existing archive plan and byte-zero chunk
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/phase-g-raw /tmp/phase-g-plan result-aggregate
+          gh run download 49868527002 --repo "$GITHUB_REPOSITORY" --name archive-plan --dir /tmp/phase-g-plan
+          gh run download 49868527002 --repo "$GITHUB_REPOSITORY" --name raw-658b7674159fca5796011ec7aa73bd688cce6d9b6a6d70f8e7ee5f8bc7456bb4-0000 --dir /tmp/phase-g-raw
+          python - <<'PY'
+          from pathlib import Path
+          from src.range_archive import read,check_plan,verify
+          p=read(Path('/tmp/phase-g-plan/archive_plan.json'));check_plan(p)
+          assert p['id']=='658b7674159fca5796011ec7aa73bd688cce6d9b6a6d70f8e7ee5f8bc7456bb4'
+          assert p['url']=='https://database.lichess.org/standard/lichess_db_standard_rated_2026-09.pgn.zst'
+          verify(p,0,Path('/tmp/phase-g-raw'))
+          Path('result-aggregate/chunk.json').write_text(Path('/tmp/phase-g-raw/chunk.json').read_text())
+          PY
+      - name: One million complete games only; no raw data uploaded
+        run: |
+          set +e
+          set -uo pipefail
+          # Prefix decoder may terminate when the extractor closes the pipe.
+          # It must not emit an estimate unless the extractor reaches the exact cap.
+          zstd -dc /tmp/phase-g-raw/chunk.zstpart | /tmp/sample sep 1000000 1 /tmp/phase-g-sample.csv 2>result-aggregate/sample_receipt.json
+          status=("${PIPESTATUS[@]}")
+          test "${status[1]}" = 0 || { echo "sample failed"; exit 1; }
+          set -e
+          python - <<'PY'
+          import json
+          with open('result-aggregate/sample_receipt.json') as f: r=json.load(f)
+          assert r['complete_games']==1000000 and r['invalid']==0
+          PY
+          python research_support/phase_g/dependence_evaluate.py /tmp/phase-g-sample.csv research_support/phase_f/results/variant_common_cells.csv.gz result-aggregate/dependence.json --scope prefix_pilot
+          rm -f /tmp/phase-g-sample.csv
+          rm -rf /tmp/phase-g-raw /tmp/phase-g-plan
+      - uses: actions/upload-artifact@v4
+        with:
+          name: phase-g-september-prefix-aggregates
+          path: result-aggregate/
+          retention-days: 30
+          if-no-files-found: error

@@ -10,15 +10,15 @@ Status: 16 December 2026. This is a proposed research program, not an acceptance
 - [x] E4 initial: common-support statistical crossover map, preserving variable signs and unsupported cells; no thermodynamic phase transition claim.
 
 ## F — Robustness
-- [ ] Repeated-player dependence: synthetic-tested dyadic variance estimator prepared in Phase F; raw-game sample with consistent anonymized player IDs and empirical intervals still needed. Aggregate histograms cannot solve this.
+- [ ] Repeated-player dependence: synthetic-tested dyadic estimator and raw-prefix extractor prepared. [Phase G bounded pilot and full-stream protocol](../research_support/phase_g/REPORT.md). Existing raw artifacts expire December 23; no real empirical interval yet. Prefix pilot only, full-month dependence remains unresolved.
 - [x] Rating/length/gap bin and support sensitivity; parity and conditional color-center diagnosis in [Phase F report](../research_support/phase_f/REPORT.md). Exact causal selection remains unresolved.
-- [ ] Matched-outcome first-passage and empirical baseline comparisons: near-equal board-decisive duration marginal evaluated (simple gamma beats tested Brownian moment fits; empirical best). Joint outcome/termination calibration remains outstanding; disclose losses.
+- [x] Matched board-decisive joint duration/winner comparison and matched full terminal-law hybrid (shared empirical nonboard components); [Phase G report](../research_support/phase_g/REPORT.md). Tested drift-linked duration laws lose to empirical/gamma comparators; not a comprehensive mechanistic clock model.
 - [ ] If E introduces a chosen model, freeze protocol before any new untouched test. September already inspected and remains valid only for the original locks.
 - [x] Avoid new raw archive downloads solely to increase N. Targeted dependence sample remains justified.
 
 ## G — Manuscript
-- [ ] Identify/attribute supplied predecessor; do not present its reversal as our discovery.
-- [ ] Target low-dimensional reproducible statistical structure and scoped mechanism restrictions. Separate descriptive scaling from predictive transfer, no claim of universality.
+- [ ] Identify/attribute supplied predecessor: recovered main.pdf from user files; begins at Introduction and visible text lacks title/authors. Request bibliographic identity and permission/status. Do not present its reversal, weak gap dependence or outcome-length drift discrepancy as our discovery.
+- [x] Target transferable statistical structure and scoped mechanism restrictions; working draft revision 3 integrates Phase F/G. Separate descriptive scaling from locked predictive transfer, no claim of universality.
 - [ ] Verify competing literature and proof priority, integrate 5–7 figures and technical supplement.
 - [ ] Author verification and external scientific review; exact methods, data and code provenance, ethics and disclosure according to venue.
 
