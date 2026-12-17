@@ -1,0 +1,124 @@
+{
+  "description": "Descriptive group summaries; no pooled independent-game or multiplicity-adjusted inference.",
+  "source_run": 49983658544,
+  "receipt": {
+    "raw": 89616462,
+    "selected": 9372665,
+    "players": 1120105,
+    "groups": 49,
+    "histogram_sha256": "3a4cc3410f67d19f6e3ec7f8ec0cbd5821535a014d41a0a2cc56244d9de37bf2",
+    "predictions_content_sha256": "33722c20fbc346033b2c7cf50ea4d746958e558694931bff6b14e0a365e40a02",
+    "matched_to_exact_histogram": true
+  },
+  "activity": {
+    "repeat_incidence": {
+      "game_weighted_mean": 0.963750598148979,
+      "min": 0.6914614981665793,
+      "max": 0.9900370734255668
+    },
+    "exclude_top_1pct_incidence_share": {
+      "game_weighted_mean": 0.11537278884927603,
+      "min": 0.0859088528025144,
+      "max": 0.1496265722285949
+    },
+    "exclude_top_1pct_game_share": {
+      "game_weighted_mean": 0.21663198247243448,
+      "min": 0.1613410162388685,
+      "max": 0.2758356416896667
+    },
+    "exclude_top_5pct_incidence_share": {
+      "game_weighted_mean": 0.3416887299396703,
+      "min": 0.2645364064955474,
+      "max": 0.396722551430847
+    },
+    "exclude_top_5pct_game_share": {
+      "game_weighted_mean": 0.5626245043432151,
+      "min": 0.4525929806181247,
+      "max": 0.6329738475332729
+    }
+  },
+  "composition": {
+    "within_pair_tv": 0.36580017212880583,
+    "same_window_tv_vs_nov": 0.010419238936893225,
+    "groups_with_within_pair_tv_above_same_window": 49,
+    "descriptive_ratio": 35.108146990808805
+  },
+  "variance": {
+    "median_dyadic_to_iid_variance": 1.0540864171184745,
+    "min": 0.9497774851934884,
+    "max": 1.8932867666145017,
+    "groups_ratio_gt_one": 45,
+    "median_dyadic_to_iid_se": 1.0266871077005275,
+    "unadjusted_dyadic_intervals_below_zero": 7,
+    "unadjusted_dyadic_intervals_above_zero": 1,
+    "unadjusted_dyadic_intervals_containing_zero": 41
+  },
+  "sensitivity": {
+    "all_games": {
+      "supported_groups": 49,
+      "games": 9372665,
+      "min_cell": 156,
+      "weighted_tv": 0.36580017212880583,
+      "weighted_signed_contrast": -0.007499736802293801,
+      "weighted_abs_contrast": 0.015348025747321102,
+      "weighted_contrast_mae_vs_all": 0.0,
+      "weighted_contrast_sign_agreement_vs_all": 1.0,
+      "weighted_tv_mae_vs_all": 0.0
+    },
+    "disjoint_half_0": {
+      "supported_groups": 49,
+      "games": 2332839,
+      "min_cell": 45,
+      "weighted_tv": 0.3659653978191282,
+      "weighted_signed_contrast": -0.012517093103169381,
+      "weighted_abs_contrast": 0.024207589346876928,
+      "weighted_contrast_mae_vs_all": 0.0184068761124376,
+      "weighted_contrast_sign_agreement_vs_all": 0.7888905404559797,
+      "weighted_tv_mae_vs_all": 0.0032222072009346
+    },
+    "disjoint_half_1": {
+      "supported_groups": 49,
+      "games": 2353117,
+      "min_cell": 35,
+      "weighted_tv": 0.36729310223083406,
+      "weighted_signed_contrast": -0.005944141020936947,
+      "weighted_abs_contrast": 0.02530067860310265,
+      "weighted_contrast_mae_vs_all": 0.019765032589834,
+      "weighted_contrast_sign_agreement_vs_all": 0.7631471884466626,
+      "weighted_tv_mae_vs_all": 0.0035522713683753
+    },
+    "exclude_top_1pct": {
+      "supported_groups": 49,
+      "games": 7342246,
+      "min_cell": 135,
+      "weighted_tv": 0.3637760630718895,
+      "weighted_signed_contrast": -0.004516239607361294,
+      "weighted_abs_contrast": 0.016067729132915636,
+      "weighted_contrast_mae_vs_all": 0.0063878836575684,
+      "weighted_contrast_sign_agreement_vs_all": 0.8646355024056964,
+      "weighted_tv_mae_vs_all": 0.0036833710639215
+    },
+    "exclude_top_5pct": {
+      "supported_groups": 49,
+      "games": 4099374,
+      "min_cell": 83,
+      "weighted_tv": 0.36043722059545713,
+      "weighted_signed_contrast": -0.002302362444802698,
+      "weighted_abs_contrast": 0.01845487494146896,
+      "weighted_contrast_mae_vs_all": 0.0125710539165443,
+      "weighted_contrast_sign_agreement_vs_all": 0.7536324406838216,
+      "weighted_tv_mae_vs_all": 0.0088848971051549
+    },
+    "inverse_incidence": {
+      "supported_groups": 49,
+      "games": 9372665,
+      "min_cell": 156,
+      "weighted_tv": 0.3527153009153755,
+      "weighted_signed_contrast": -0.004739310302601959,
+      "weighted_abs_contrast": 0.01829389125383403,
+      "weighted_contrast_mae_vs_all": 0.0139198097023251,
+      "weighted_contrast_sign_agreement_vs_all": 0.6767736834889575,
+      "weighted_tv_mae_vs_all": 0.0153109629010243
+    }
+  }
+}
