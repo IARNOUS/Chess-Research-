@@ -1,0 +1,62 @@
+{
+  "status": "pass",
+  "metrics": {
+    "mark_gain": 0.00046857994765414634,
+    "joint_gain": 0.010721269924091281,
+    "mae_gain": 0.02083850934920775,
+    "sign": 0.8248120442507327
+  },
+  "tests": {
+    "mark_gain": true,
+    "joint_gain": true,
+    "mae_gain": true,
+    "sign": true
+  },
+  "empirical_comparison": {
+    "empirical_50": {
+      "mark_gain": 3.3543577388939205e-05,
+      "joint_gain": 0.00010293580967069005,
+      "mae_gain": -0.0037957503842552046
+    },
+    "empirical_200": {
+      "mark_gain": 3.262789570845914e-05,
+      "joint_gain": 0.00010205525619522149,
+      "mae_gain": -0.0031273166415314926
+    }
+  },
+  "original_A_gate": {
+    "coverage": 0.9929028666039295,
+    "interval_cell_coverage": 0.9868131868131869,
+    "interval_reference_weight_coverage": 0.9993853330651608,
+    "gain_vs_constant": 0.00010471339731910057,
+    "gain_vs_single": 6.958501871801026e-05,
+    "excess_vs_flexible": 1.3414825095203753e-06,
+    "hazard_joint_excess_vs_empirical": 0.010113704546504287,
+    "interval_mae": 0.05639815038404737,
+    "interval_sign": 0.7140158987832051,
+    "single_interval_mae": 0.07306445356454673,
+    "tests": {
+      "mark_gain_vs_constant": true,
+      "mark_gain_vs_single": true,
+      "near_flexible": true,
+      "interval_mae": true,
+      "interval_sign": true,
+      "interval_gain_vs_single": true
+    },
+    "primary_status": "pass",
+    "secondary_hazard_status": "within_tolerance",
+    "directional_secondary_status": "pass",
+    "directional_secondary": {
+      "13_28": {
+        "n_cells": 2,
+        "observed_mean": 0.10880917280066463,
+        "predicted_mean": 0.0590039813452332
+      },
+      "28_48": {
+        "n_cells": 2,
+        "observed_mean": -0.10334011025593667,
+        "predicted_mean": -0.0313152034298638
+      }
+    }
+  }
+}
