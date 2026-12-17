@@ -1,0 +1,11 @@
+{
+  "label": "september_replay",
+  "histogram_sha256": "3a4cc3410f67d19f6e3ec7f8ec0cbd5821535a014d41a0a2cc56244d9de37bf2",
+  "predictions_sha256": "5a9d15d0dc394e31dd9b7acb97c8fe301d2b7103df6cabb8723d33ca36203e1a",
+  "prediction_content_sha256": "33722c20fbc346033b2c7cf50ea4d746958e558694931bff6b14e0a365e40a02",
+  "comparisons": {
+    "pair_composition_mae_beats_zero": true,
+    "curve_frozen_shrink50_pooled_nll_beats_frozen_mix": true,
+    "curve_category_shrink50_nll_beats_category_const": true
+  }
+}

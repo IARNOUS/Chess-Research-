@@ -1,0 +1,15 @@
+dataset,model,score,games,nll
+curve_nov25,zero_time,pooled_mark,49691765,0.6883149511423781
+curve_nov25,frozen_mix,pooled_mark,49691765,0.6882912427179523
+curve_nov25,frozen_shrink50,pooled_mark,49691765,0.6882051973938261
+curve_nov25,frozen_full,pooled_mark,49691765,0.6882073448530563
+curve_nov25,category_const,category_conditional_mark,49691765,0.6880807597586107
+curve_nov25,category_shrink50,category_conditional_mark,49691765,0.6879006465750435
+curve_nov25,category_full,category_conditional_mark,49691765,0.6879093551869749
+pair_nov25,zero_time,pooled_mark,9914317,0.688146868334051
+pair_nov25,frozen_mix,pooled_mark,9914317,0.688034333226238
+pair_nov25,frozen_shrink50,pooled_mark,9914317,0.6878923002867392
+pair_nov25,frozen_full,pooled_mark,9914317,0.6878944836194282
+pair_nov25,category_const,category_conditional_mark,9914317,0.6877892727950076
+pair_nov25,category_shrink50,category_conditional_mark,9914317,0.6874190946449548
+pair_nov25,category_full,category_conditional_mark,9914317,0.6874289509830398
