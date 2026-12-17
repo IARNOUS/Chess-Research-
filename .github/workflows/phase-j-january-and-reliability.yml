@@ -1,0 +1,76 @@
+name: Phase J — January historical holdout and player reliability
+on:
+  workflow_dispatch:
+    inputs:
+      scope:
+        description: Month(s) to evaluate
+        type: choice
+        options: [both, jan, sep]
+        default: both
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: phase-j-full-${{ inputs.scope }}
+  cancel-in-progress: false
+jobs:
+  analysis:
+    strategy:
+      fail-fast: false
+      matrix:
+        month: [jan, sep]
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - name: Check selected scope
+        id: scope
+        run: echo "run=${{ inputs.scope == 'both' || inputs.scope == matrix.month }}" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v4
+        if: steps.scope.outputs.run == 'true'
+      - uses: actions/checkout@v4
+        if: steps.scope.outputs.run == 'true' && matrix.month == 'jan'
+        with:
+          ref: model-b-frozen-v1
+          path: locked
+      - uses: actions/checkout@v4
+        if: steps.scope.outputs.run == 'true' && matrix.month == 'jan'
+        with:
+          ref: 461bf82ff8bd2fcc0cff8dde7f9c80bef83a8f6d
+          path: original
+      - uses: actions/setup-python@v5
+        if: steps.scope.outputs.run == 'true'
+        with:
+          python-version: '3.12'
+      - if: steps.scope.outputs.run == 'true'
+        run: |
+          python -m pip install -r requirements.txt
+          command -v zstd
+          bash research_support/phase_j/run_full.sh "${{ matrix.month }}"
+      - uses: actions/upload-artifact@v4
+        if: steps.scope.outputs.run == 'true'
+        with:
+          name: phase-j-${{ matrix.month }}-${{ github.run_id }}
+          path: results/
+          retention-days: 30
+          if-no-files-found: error
+      - if: steps.scope.outputs.run == 'true'
+        name: Archive only aggregate results
+        run: |
+          git config user.name "Chess Research results bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git worktree add --detach /tmp/phase-j-archive HEAD
+          cd /tmp/phase-j-archive
+          git switch --orphan "phase-j-${{ matrix.month }}-$GITHUB_RUN_ID"
+          cp -a "$GITHUB_WORKSPACE/results" .
+          git add -f results/
+          git commit -m "Phase J ${{ matrix.month }} aggregate validation and reliability"
+          git push origin "HEAD:refs/heads/phase-j-${{ matrix.month }}-$GITHUB_RUN_ID"
+      - name: Require all January evaluations completed
+        if: steps.scope.outputs.run == 'true' && matrix.month == 'jan'
+        run: |
+          grep -qx 'phase_i_exit=0' results/provenance/evaluation_status.txt
+          grep -qx 'a_b_exit=0' results/provenance/evaluation_status.txt
