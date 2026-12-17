@@ -1,0 +1,158 @@
+name: January 2026 staged acquisition and Phase J validation
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/staged-january-phase-j.yml']
+  workflow_dispatch:
+    inputs:
+      resume_runs:
+        description: Comma-separated earlier run IDs with unexpired January chunks
+        required: false
+        default: ''
+      download_only:
+        description: Stop after durable compressed chunks (no parsing)
+        type: boolean
+        default: false
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: staged-phase-j-2026-01
+  cancel-in-progress: false
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python tests/test_range_archive.py
+      - run: bash -n research_support/phase_j/run_full.sh
+      - name: Verify frozen model branch before download
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          test "$(gh api repos/$GITHUB_REPOSITORY/git/ref/heads/model-b-frozen-v1 --jq '.object.sha')" = 601e5dd1d9c031bd7b5401ff32f2265fc890bb8c
+  plan:
+    needs: test
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.matrix.outputs.matrix }}
+      missing: ${{ steps.matrix.outputs.missing }}
+      plan_id: ${{ steps.matrix.outputs.plan_id }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify range support and create immutable plan
+        run: python src/range_archive.py plan --plan archive_plan.json --url https://database.lichess.org/standard/lichess_db_standard_rated_2026-01.pgn.zst
+      - id: matrix
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RUNS: ${{ inputs.resume_runs }}
+        run: python src/range_archive.py matrix --plan archive_plan.json --repo "$GITHUB_REPOSITORY" --runs "$RUNS"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: archive-plan
+          path: archive_plan.json
+          retention-days: 7
+          overwrite: true
+  download:
+    needs: plan
+    if: needs.plan.outputs.missing != '0'
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: archive-plan
+      - name: Download and verify compressed range
+        env:
+          INDEX: ${{ matrix.index }}
+        run: |
+          for attempt in 1 2 3; do
+            if python src/range_archive.py fetch --plan archive_plan.json --index "$INDEX" --root chunk; then exit 0; fi
+            sleep "$((attempt * 10))"
+          done
+          exit 1
+      - id: artifact
+        env:
+          INDEX: ${{ matrix.index }}
+          PLAN: ${{ needs.plan.outputs.plan_id }}
+        run: printf 'name=raw-%s-%04d\n' "$PLAN" "$INDEX" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ steps.artifact.outputs.name }}
+          path: chunk/
+          compression-level: 0
+          retention-days: 7
+          if-no-files-found: error
+          overwrite: true
+  parse:
+    needs: [plan,download]
+    if: always() && needs.plan.result == 'success' && (needs.download.result == 'success' || needs.download.result == 'skipped') && !inputs.download_only
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    permissions:
+      contents: write
+      actions: read
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      JAN_ARCHIVE_PLAN: archive_plan.json
+      JAN_ARCHIVE_RUNS: ${{ github.run_id }},${{ inputs.resume_runs }}
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: 601e5dd1d9c031bd7b5401ff32f2265fc890bb8c
+          path: locked
+      - uses: actions/checkout@v4
+        with:
+          ref: 461bf82ff8bd2fcc0cff8dde7f9c80bef83a8f6d
+          path: original
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: archive-plan
+      - name: Install dependencies
+        run: |
+          python -m pip install -r requirements.txt
+          command -v zstd
+      - name: Replay verified complete archive and evaluate frozen A/B/I/J
+        run: bash research_support/phase_j/run_full.sh jan
+      - uses: actions/upload-artifact@v4
+        with:
+          name: phase-j-jan-${{ github.run_id }}-${{ github.run_attempt }}
+          path: results/
+          retention-days: 30
+          if-no-files-found: error
+      - name: Archive only aggregate results
+        run: |
+          git config user.name "Chess Research results bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git worktree add --detach /tmp/phase-j-archive HEAD
+          cd /tmp/phase-j-archive
+          BRANCH="phase-j-jan-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          git switch --orphan "$BRANCH"
+          cp -a "$GITHUB_WORKSPACE/results" .
+          git add -f results/
+          git commit -m "January Phase J aggregate validation and reliability"
+          git push origin "HEAD:refs/heads/$BRANCH"
+      - name: Require all frozen January evaluations completed
+        run: |
+          grep -qx 'phase_i_exit=0' results/provenance/evaluation_status.txt
+          grep -qx 'a_b_exit=0' results/provenance/evaluation_status.txt

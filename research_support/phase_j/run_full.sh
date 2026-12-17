@@ -18,10 +18,23 @@ hashpid=$!
 build/dependence_extract "$work/support.tsv" "$work/players" < "$work/players.fifo" 2>"$work/player.log" &
 playerpid=$!
 if [[ "$mode" == jan ]]; then
-  # Range plan plus one local chunk; no raw archive artifact upload.
+  # Stage separately to survive download job timeouts; parse one verified
+  # sequential compressed stream, without exporting player records.
   export EXPECTED_SHA256=""
   mkdir -p out
-  python "$P/stream_once.py" results/provenance/archive_plan.json | tee "$work/hash" | zstd -dc | tee "$work/players.fifo" | python src/checkpoint_extended.py extract --store "$work/checkpoint" --source "https://database.lichess.org/standard/lichess_db_standard_rated_2026-01.pgn.zst"
+  if [[ -n "${JAN_ARCHIVE_PLAN:-}" ]]; then
+    test -n "${JAN_ARCHIVE_RUNS:-}"
+    python - "$JAN_ARCHIVE_PLAN" <<'PYPLAN'
+import json,sys
+p=json.load(open(sys.argv[1]))
+assert p['url']=='https://database.lichess.org/standard/lichess_db_standard_rated_2026-01.pgn.zst'
+PYPLAN
+    cp "$JAN_ARCHIVE_PLAN" results/provenance/archive_plan.json
+    python src/range_archive.py stream --plan "$JAN_ARCHIVE_PLAN" --repo "$GITHUB_REPOSITORY" --runs "$JAN_ARCHIVE_RUNS" | tee "$work/hash" | zstd -dc | tee "$work/players.fifo" | python src/checkpoint_extended.py extract --store "$work/checkpoint" --source "https://database.lichess.org/standard/lichess_db_standard_rated_2026-01.pgn.zst"
+  else
+    # Legacy direct-stream mode: retained for reproducibility, not the retry.
+    python "$P/stream_once.py" results/provenance/archive_plan.json | tee "$work/hash" | zstd -dc | tee "$work/players.fifo" | python src/checkpoint_extended.py extract --store "$work/checkpoint" --source "https://database.lichess.org/standard/lichess_db_standard_rated_2026-01.pgn.zst"
+  fi
   wait "$hashpid";wait "$playerpid"
   cp out_stream.sha256 out/stream.sha256
   python src/checkpoint_extended.py finalize --store "$work/checkpoint" --expected ""
@@ -59,3 +72,4 @@ if [[ "$mode" == jan ]]; then
   printf 'phase_i_exit=%s\na_b_exit=%s\n' "$rc_i" "$rc_ab" | tee results/provenance/evaluation_status.txt
 fi
 rm -rf "$work/players"
+
