@@ -1,0 +1,83 @@
+[
+  {
+    "status": "insufficient_sampled_support",
+    "groups_found": 24,
+    "groups_required": 24,
+    "minimum": 6,
+    "month": "sep",
+    "band": 1000,
+    "minimum_required": 25,
+    "scope": "prefix_pilot",
+    "eligible_sample_rows": 1662,
+    "reference_cells": 6
+  },
+  {
+    "status": "insufficient_sampled_support",
+    "groups_found": 24,
+    "groups_required": 24,
+    "minimum": 6,
+    "month": "sep",
+    "band": 1000,
+    "minimum_required": 10,
+    "scope": "prefix_pilot",
+    "eligible_sample_rows": 1662,
+    "reference_cells": 6
+  },
+  {
+    "month": "sep",
+    "band": 1000,
+    "scope": "prefix_pilot",
+    "status": "degree_summary",
+    "games": 1662,
+    "players": 2215,
+    "share_top_1pct_incidence": 0.055054151624548735,
+    "max_player_games": 13,
+    "repeat_player_incidence": 0.5282791817087846
+  },
+  {
+    "status": "insufficient_sampled_support",
+    "groups_found": 20,
+    "groups_required": 20,
+    "minimum": 21,
+    "month": "sep",
+    "band": 2200,
+    "minimum_required": 25,
+    "scope": "prefix_pilot",
+    "eligible_sample_rows": 1287,
+    "reference_cells": 5
+  },
+  {
+    "status": "ok",
+    "estimate": -0.10650200425685825,
+    "dyadic_variance": 0.022576677308028974,
+    "iid_reference_variance": 0.021710488921676832,
+    "dyadic_se": 0.150255373641108,
+    "games": 1156,
+    "players": 1288,
+    "dyads": 1127,
+    "minimum_cell": 21,
+    "month": "sep",
+    "band": 2200,
+    "minimum_required": 10,
+    "scope": "prefix_pilot",
+    "eligible_sample_rows": 1287,
+    "reference_cells": 5,
+    "iid_se": 0.14734479604545533,
+    "variance_ratio": 1.0398972307568484,
+    "dyadic_normal_interval": [
+      -0.40100253659342994,
+      0.18799852807971346
+    ]
+  },
+  {
+    "month": "sep",
+    "band": 2200,
+    "scope": "prefix_pilot",
+    "status": "degree_summary",
+    "games": 1287,
+    "players": 1421,
+    "share_top_1pct_incidence": 0.05944055944055944,
+    "max_player_games": 15,
+    "repeat_player_incidence": 0.6651126651126651
+  }
+]
