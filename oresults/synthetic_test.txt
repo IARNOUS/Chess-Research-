@@ -1,0 +1,1 @@
+Exact covariance test spanning reversed dyads and both channels: PASS
