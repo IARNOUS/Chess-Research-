@@ -1,0 +1,54 @@
+name: Phase K — composition uncertainty on verified January and September archives
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/phase-k-composition-uncertainty.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: phase-k-composition-uncertainty
+  cancel-in-progress: false
+jobs:
+  uncertainty:
+    strategy:
+      fail-fast: false
+      matrix:
+        month: [sep,jan]
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install and verify
+        run: |
+          python -m pip install -r requirements.txt
+          command -v zstd
+          bash -n research_support/phase_k/run_k2.sh
+      - name: Verified archive replay and composition covariance
+        run: bash research_support/phase_k/run_k2.sh "${{ matrix.month }}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: phase-k-${{ matrix.month }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: kresults/
+          retention-days: 30
+          if-no-files-found: error
+      - name: Permanently archive aggregate diagnostics only
+        run: |
+          git config user.name "Chess Research results bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git worktree add --detach /tmp/phase-k-archive HEAD
+          cd /tmp/phase-k-archive
+          BRANCH="phase-k-${{ matrix.month }}-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          git switch --orphan "$BRANCH"
+          cp -a "$GITHUB_WORKSPACE/kresults" .
+          git add -f kresults/
+          git commit -m "Phase K ${{ matrix.month }} aggregate composition covariance"
+          git push origin "HEAD:refs/heads/$BRANCH"
