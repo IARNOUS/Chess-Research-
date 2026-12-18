@@ -1,0 +1,13 @@
+{
+  "raw": 95395628,
+  "selected": 17151865,
+  "players": 1337677,
+  "dyads": 16586070,
+  "same_half_games": 30165487,
+  "matched_exact_histogram": true,
+  "hist_sha256": "92f18ffbd83493c5c619f3ceef8e5d610578de41526141d6a2b65a52cea47442",
+  "coefficients_sha256": "ba7a3cf028622f6877e16e4db0e946b93a791966f11cf11b62adee8d6bdfbc2b",
+  "pooled_covariance_status": "computed",
+  "gradient_gate": true,
+  "gate_interpretation": "development diagnostic only for historical archives; not independent validation"
+}
