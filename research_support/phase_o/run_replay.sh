@@ -3,7 +3,16 @@ set -euo pipefail
 m="${1:?nov,oct,sep,jan}"
 P=research_support/phase_o
 work=$(mktemp -d)
-trap 'rm -rf "$work"' EXIT
+cleanup() {
+  rc=$?
+  if (( rc != 0 )); then
+    echo "Phase O replay failed (exit $rc). Last extractor diagnostics:" >&2
+    if [[ -f "$work/scan.log" ]]; then tail -n 40 "$work/scan.log" >&2; fi
+  fi
+  rm -rf "$work"
+  exit "$rc"
+}
+trap cleanup EXIT
 mkdir -p "$work"/{plan,original,players} build oresults
 case "$m" in
   nov) run=49701536198; date=2026.11; histsha=b30548367b9d3d663d811fab41374769b7bde2051ebb61d756d6b6fd93fe8bd6; digest=6e38c29d29932374257debcf3cf8aab1c19d4aa4f5cccb798a370b9771530774; raw=95146393;;
@@ -32,6 +41,7 @@ sha256sum < "$work/hash" > "$work/compressed.sha256" &
 hashpid=$!
 python src/range_archive.py stream --plan "$work/plan/archive_plan.json" --repo "$GITHUB_REPOSITORY" --runs "$run" | tee "$work/hash" | zstd -dc | build/gradient_extract "$work/players" 2>"$work/scan.log"
 wait "$hashpid"
+tail -n 5 "$work/scan.log"
 [[ "$(cut -d' ' -f1 "$work/compressed.sha256")" == "$digest" ]]
 sed -n 's/^REPLAY_RECEIPT //p' "$work/scan.log" > "$work/receipt.json"
 python "$P/gradient_audit.py" evaluate "$hist" "$histsha" "$work/players" "$work/receipt.json" oresults "$raw"

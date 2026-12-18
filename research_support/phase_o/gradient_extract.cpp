@@ -45,7 +45,7 @@ int main(int argc,char**argv){
   int w=rating(g.wr),b=rating(g.br);if(w<0||b<0)return;
   int d=w-b,band=floorbin(w+b,400)/2;if(d< -100||d>=100||band<600||band>2000)return;
   int gap=(floorbin(d,25)+100)/25,t=(g.plies+1)/2;
-  string a=lower(white),z=lower(black);if(a.empty()||z.empty()||a==z)throw runtime_error("invalid players");
+  string a=lower(white),z=lower(black);if(a.empty()||z.empty()||a==z){cerr<<"Invalid players at raw game "<<raw<<", selected prior="<<selected<<"\n";throw runtime_error("invalid players");}
   string cause=g.cause();int board=cause=="checkmate"?0:cause=="normal_decisive_nonmate"?1:-1;
   unsigned h=half(a);if(h==half(z)){
    int r=(band-600)/200;denom[c][r][gap][h]++;half_games++;
@@ -54,7 +54,10 @@ int main(int argc,char**argv){
   if(band<800||g.result=="1/2-1/2")return;
   int j=t>=11&&t<=20?0:t>=41&&t<=50?1:-1;if(j<0)return;
   int causeid=board>=0?0:cause=="clock"?1:-1;if(causeid<0)return;
-  if(!g.ended||!seen.insert(gid(site)).second)throw runtime_error("unfinished or duplicated selected game");
+  if(!g.ended){cerr<<"Selected record without final result token at raw game "<<raw<<", selected prior="<<selected<<", plies="<<g.plies<<"\n";throw runtime_error("unfinished selected game");}
+  uint64_t id;
+  try{id=gid(site);}catch(const exception&){cerr<<"Invalid selected site at raw game "<<raw<<", selected prior="<<selected<<"\n";throw;}
+  if(!seen.insert(id).second){cerr<<"Duplicate at raw game "<<raw<<", selected prior="<<selected<<"\n";throw runtime_error("duplicated selected game");}
   int k=(((band-800)/200*8+gap)*2+j)*2+causeid;
   Rec r{code(a),code(z),uint16_t(k),uint8_t(g.result=="1-0"),0};
   out[c].write(reinterpret_cast<const char*>(&r),sizeof(r));selected++;
