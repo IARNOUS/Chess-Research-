@@ -32,4 +32,6 @@ Use pinned source commits for reproducibility. Original source and results branc
 - [Publication plan v2](../docs/PUBLICATION_PLAN_V2.md).
 
 - [January completed holdout report](phase_j/JANUARY_REPORT.md) and [immutable results](https://github.com/IARNOUS/Emergent-Statistical-Structure-and-Competing-Termination-Dynamics-in-Chess/tree/phase-j-jan-50111522806-1/results).
-- [Phase K interim results and count audit](phase_k/REPORT.md); [K2 live uncertainty replay](https://github.com/IARNOUS/Emergent-Statistical-Structure-and-Competing-Termination-Dynamics-in-Chess/actions/runs/50197589851).
+- [Phase K completed results and count audit](phase_k/REPORT.md); [K2 completed uncertainty replay](https://github.com/IARNOUS/Emergent-Statistical-Structure-and-Competing-Termination-Dynamics-in-Chess/actions/runs/50197589851).
+
+- [Phase K September global dyadic results](https://github.com/IARNOUS/Emergent-Statistical-Structure-and-Competing-Termination-Dynamics-in-Chess/tree/phase-k-sep-50197589851-1/kresults) and [January global dyadic results](https://github.com/IARNOUS/Emergent-Statistical-Structure-and-Competing-Termination-Dynamics-in-Chess/tree/phase-k-jan-50197589851-1/kresults).

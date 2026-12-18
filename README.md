@@ -11,7 +11,7 @@ An empirical complexity-science investigation of population-level rating respons
 - **I. Aggregation transfer:** November-only support (251 mirrored gap pairs, 49 control/rating groups, six controls); early-to-late ending-category TV is roughly 0.366, versus 0.007–0.010 at the same duration across months. Frozen composition predicts aggregate pair contrasts better than zero change overall; time-varying within-category response improves proper winner probability scores. [Phase I report](research_support/phase_i/REPORT.md) and [prospective December lock](research_support/phase_i/FORWARD_LOCK.md). These new comparisons are retrospective on September/October. No prior freeze changed.
 - **J. January historical holdout and player reliability:** [completed](research_support/phase_j/JANUARY_REPORT.md); A/B/I frozen criteria pass, Phase J player sensitivity complete in September and January. Four months 374,763,205 raw and 277,663,902 fixed-support modeled. December remains optional prospective.
 - **Current draft:** [complexity-science manuscript](manuscript/PART_D_WORKING_DRAFT.md), [technical supplement](manuscript/TECHNICAL_SUPPLEMENT.md), and [Phase H diagnostic report](research_support/phase_h/REPORT.md). No frozen model, forecast, support or gate changed.
-- **K. Final falsification:** [interim report](research_support/phase_k/REPORT.md) — November-only reduced composition model essentially matches signed-gap full model, and the 28-game strict cutoff discrepancy is internally reconciled. [K2 player-dyad composition uncertainty](https://github.com/IARNOUS/Emergent-Statistical-Structure-and-Competing-Termination-Dynamics-in-Chess/actions/runs/50197589851) running. [Phases L–M](docs/PUBLICATION_PLAN_V2.md) follow.
+- **K. Final falsification:** [completed report](research_support/phase_k/REPORT.md) — reduced composition model essentially matches signed-gap full model, all four-month directional points verified, both full dyadic uncertainty replays complete, 28-game strict cutoff discrepancy internally reconciled. [Phase L manuscript and independent review](docs/PUBLICATION_PLAN_V2.md) next.
 
 ## Research archive
 
@@ -27,7 +27,7 @@ See [staged archive](docs/STAGED_ARCHIVE.md), [checkpointing](docs/CHECKPOINTS.m
 
 ## Data and attribution
 
-[Lichess open database](https://database.lichess.org/) (CC0). The supplied predecessor manuscript is not redistributed; bibliographic attribution must be completed before publication. This repository is public. Retrospective held-month evaluation is complete; January historical transfer and September/January outcome-contrast/player sensitivity diagnostics are complete; Phase K directional composition uncertainty replay is underway. TV remains descriptive; calendar-forward validation optional. No claim of established novelty, causal mechanism or a physical phase transition.
+[Lichess open database](https://database.lichess.org/) (CC0). The supplied predecessor manuscript is not redistributed; bibliographic attribution must be completed before publication. This repository is public. Retrospective held-month evaluation is complete; January historical transfer and September/January outcome-contrast/player sensitivity diagnostics are complete; Phase K directional composition uncertainty replay is complete in September and January. TV remains descriptive; calendar-forward validation optional. No claim of established novelty, causal mechanism or a physical phase transition.
 
 ## Documentation and visualization desk
 
