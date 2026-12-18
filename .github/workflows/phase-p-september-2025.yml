@@ -1,0 +1,80 @@
+name: Phase P untouched September 2025 archive validation
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/phase-p-september-2025.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: phase-p-2025-09
+  cancel-in-progress: false
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy pandas scipy
+      - run: |
+          python tests/test_range_archive.py
+          python research_support/phase_o/gradient_audit.py test
+          python -m py_compile research_support/phase_p/*.py
+          bash -n research_support/phase_p/run.sh
+          cd research_support/phase_o/frozen
+          echo '57e6440c10036434095d1d24ec11c2aad0a9834c7f56f73bc0b49542d329f107  board_odds_forward_predictions.csv' | sha256sum -c
+          echo 'a65a91d4b4b2bfbd87fe3d62897c39acf56f9c050340b4042a6477170f7beb60  control_specific_comparator.csv' | sha256sum -c
+          echo 'ba7a3cf028622f6877e16e4db0e946b93a791966f11cf11b62adee8d6bdfbc2b  gradient_coefficients.csv' | sha256sum -c
+      - name: Reproduce earlier January 2026 frozen shared-TV result before opening target
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          d=$(mktemp -d)
+          trap 'rm -rf "$d"' EXIT
+          gh run download 50111522806 --name phase-j-jan-50111522806-1 --dir "$d"
+          gzip -dc "$d/provenance/extended_hist.csv.gz" > "$d/h.csv"
+          python research_support/phase_o/score_board.py "$d/h.csv" 87537935e348a11d657c87d3c119e302ffe18debed4e8b81fee5618769826183 "$d/score"
+          python - "$d/score/board_receipt.json" <<'PY'
+          import json,sys
+          r=json.load(open(sys.argv[1]))
+          assert abs(r['shared_tv']-0.027578303327867416)<1e-10,r
+          assert abs(r['local_tv']-0.022217127624285307)<1e-10,r
+          assert r['controls_improved']==6 and r['board_gate'],r
+          print('Frozen aggregate result reproduced.')
+          PY
+  validate:
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy pandas scipy
+      - run: sudo apt-get update -qq && sudo apt-get install -y zstd
+      - name: Verify source, replay both parsers and evaluate frozen gates
+        run: bash research_support/phase_p/run.sh
+      - name: Save only checked aggregate outputs
+        uses: actions/upload-artifact@v4
+        with:
+          name: phase-p-2025-09-${{ github.run_id }}-${{ github.run_attempt }}
+          path: presults/
+          retention-days: 90
+          if-no-files-found: error
+      - name: Summarize gate status
+        run: |
+          python - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import json
+          d=json.load(open('presults/phase_p_receipt.json'))
+          print('## September 2025 holdout')
+          print(f"- Raw games verified: {d['raw_games']:,}")
+          print(f"- Shared scalar gate: {d['board_status']}")
+          print(f"- Opposing gradients gate: {d['gradient_status']}")
+          print(f"- Sensitivity complete: {d['fixed_sensitivity_complete']}")
+          print(f"- Joint gate: {d['joint_gate']}")
+          PY
