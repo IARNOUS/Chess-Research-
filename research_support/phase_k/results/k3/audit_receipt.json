@@ -1,0 +1,54 @@
+{
+  "input_sha256": {
+    "extended": "b30548367b9d3d663d811fab41374769b7bde2051ebb61d756d6b6fd93fe8bd6",
+    "legacy": "f6540a0b41e754e3e92b24595af6313737252bbda3b9dd88be4ace4abe436a72",
+    "legacy_counts": "aebbaa56ecd11965f313c622975f37df3b0835121f0eff5499f6a59747dcb80e"
+  },
+  "strict_count": 10661834,
+  "half_open_count": 10661862,
+  "additional_games": 28,
+  "additional_cells": 28,
+  "exact_signed_gap": -400,
+  "additional_white_wins": 8,
+  "note": "Internal count discrepancy reproduced exactly; predecessor filter convention not independently verified.",
+  "jan_a_primary": {
+    "mark_gain_vs_constant": true,
+    "mark_gain_vs_single": true,
+    "near_flexible": true,
+    "interval_mae": true,
+    "interval_sign": true,
+    "interval_gain_vs_single": true
+  },
+  "jan_b_primary": {
+    "mark_gain": true,
+    "joint_gain": true,
+    "mae_gain": true,
+    "sign": true
+  },
+  "jan_coverage": true,
+  "jan_a_secondary_hazard_within_tolerance": true,
+  "jan_a_secondary_direction": {
+    "13_28": {
+      "observed_mean": 0.1088091728006646,
+      "predicted_mean": 0.05900398134523305
+    },
+    "28_48": {
+      "observed_mean": -0.10334011025593665,
+      "predicted_mean": -0.0313152034298637
+    }
+  },
+  "jan_phase_i": {
+    "pair_composition_mae_beats_zero": true,
+    "curve_frozen_shrink50_pooled_nll_beats_frozen_mix": true,
+    "curve_category_shrink50_nll_beats_category_const": true
+  },
+  "jan_b_metrics": {
+    "mark_gain": 0.00046857994765414634,
+    "joint_gain": 0.010721269924091281,
+    "mae_gain": 0.0208385093492078,
+    "sign": 0.8248120442507327
+  },
+  "four_month_raw": 374763205,
+  "four_month_model_cohort": 277663902,
+  "four_month_decisive_mark": 267135685
+}

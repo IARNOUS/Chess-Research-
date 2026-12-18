@@ -1,0 +1,22 @@
+{
+  "461bf82ff8bd2fcc0cff8dde7f9c80bef83a8f6d": {},
+  "601e5dd1d9c031bd7b5401ff32f2265fc890bb8c": {},
+  "a956f8f538b74da3ead28727172f263f6ace3010": {
+    "predictions/part_c_intervals.csv": "0156c6284c5706671dda5c2d07100747889153e3",
+    "research_support/phase_i/evaluate_forward.py": "578c44013c248e1404a8af3c369f38fd91ad2e36",
+    "research_support/phase_i/results/forward_frozen_predictions.csv.gz": "7aa0b1aebb7fca56f0e94c64fa1073ba92325ab8",
+    "research_support/phase_j/dependence_extract.cpp": "dc747df791f027e8f2d2cdde0fd4bd8a31dc84a4",
+    "research_support/phase_j/phase_j.py": "fce368c947a934640c4bae6d1d48b91f3528a0ad",
+    "src/model_b_final.py": "33c0ea855037facc0b08ffb00d3c2b3601497faa",
+    "src/parse_extended.cpp": "aa1dbfb4ed05caa474a7690784959178c863dcc7"
+  },
+  "1756d9e8550266dad15af7ae4d1be447dd20a007": {
+    "predictions/part_c_intervals.csv": "0156c6284c5706671dda5c2d07100747889153e3",
+    "research_support/phase_i/evaluate_forward.py": "578c44013c248e1404a8af3c369f38fd91ad2e36",
+    "research_support/phase_i/results/forward_frozen_predictions.csv.gz": "7aa0b1aebb7fca56f0e94c64fa1073ba92325ab8",
+    "research_support/phase_j/dependence_extract.cpp": "dc747df791f027e8f2d2cdde0fd4bd8a31dc84a4",
+    "research_support/phase_j/phase_j.py": "fce368c947a934640c4bae6d1d48b91f3528a0ad",
+    "src/model_b_final.py": "33c0ea855037facc0b08ffb00d3c2b3601497faa",
+    "src/parse_extended.cpp": "aa1dbfb4ed05caa474a7690784959178c863dcc7"
+  }
+}

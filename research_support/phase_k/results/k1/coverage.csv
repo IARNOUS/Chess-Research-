@@ -1,0 +1,7 @@
+month,dataset,cells,games,minimum_signed_total
+oct,curve_nov25,3514,49691765,195
+sep,curve_nov25,3514,47195765,156
+jan,curve_nov25,3514,48986101,233
+oct,pair_nov25,1004,9914317,195
+sep,pair_nov25,1004,9372665,156
+jan,pair_nov25,1004,9682111,233

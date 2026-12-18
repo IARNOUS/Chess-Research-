@@ -4,14 +4,14 @@ An empirical complexity-science investigation of population-level rating respons
 
 ## Research status — December 17, 2026
 
-- **A. Replication:** November extraction and central descriptive/fit replication complete (95,146,393 raw games; an unresolved 28-game strict-gap discrepancy).
+- **A. Replication:** November extraction and central descriptive/fit replication complete (95,146,393 raw games; a 28-game strict-vs-half-open cutoff difference internally reconciled in Phase K).
 - **B. Model development:** discovery model A selected; alternatives and negative results preserved.
 - **C. Held-month evaluation:** October passed all six primary gates, but failed a secondary directional forecast. Model B was frozen on November/October before September extraction. Locked September joint and interval scores are complete; B has the lowest native joint log loss, while empirical shrinkage has lower interval MAE. See the [September result](https://github.com/IARNOUS/Emergent-Statistical-Structure-and-Competing-Termination-Dynamics-in-Chess/tree/7206b5147b391dbb0200894fb7d1a239b1399757).
 - **D–H. Manuscript and follow-up:** three monthly archives represent 280,158,483 raw rated games and a fixed-support modeling cohort of 207,976,078 games. Post-lock diagnostics characterize termination composition, conditional rating response, duration information, shape restrictions, and strong empirical baselines; they are not fresh confirmatory tests.
 - **I. Aggregation transfer:** November-only support (251 mirrored gap pairs, 49 control/rating groups, six controls); early-to-late ending-category TV is roughly 0.366, versus 0.007–0.010 at the same duration across months. Frozen composition predicts aggregate pair contrasts better than zero change overall; time-varying within-category response improves proper winner probability scores. [Phase I report](research_support/phase_i/REPORT.md) and [prospective December lock](research_support/phase_i/FORWARD_LOCK.md). These new comparisons are retrospective on September/October. No prior freeze changed.
-- **J. January historical holdout and player reliability:** [pre-acquisition lock](research_support/phase_j/JANUARY_LOCK.md); September full player analysis complete (9,372,665 eligible games, 1,120,105 players; [report](research_support/phase_j/SEPTEMBER_REPORT.md)). January staged recovery [workflow](https://github.com/IARNOUS/Emergent-Statistical-Structure-and-Competing-Termination-Dynamics-in-Chess/actions/runs/50111522806) active; December remains optional prospective. No player records published.
+- **J. January historical holdout and player reliability:** [completed](research_support/phase_j/JANUARY_REPORT.md); A/B/I frozen criteria pass, Phase J player sensitivity complete in September and January. Four months 374,763,205 raw and 277,663,902 fixed-support modeled. December remains optional prospective.
 - **Current draft:** [complexity-science manuscript](manuscript/PART_D_WORKING_DRAFT.md), [technical supplement](manuscript/TECHNICAL_SUPPLEMENT.md), and [Phase H diagnostic report](research_support/phase_h/REPORT.md). No frozen model, forecast, support or gate changed.
-- **Next phases K–M:** [updated publication plan](docs/PUBLICATION_PLAN_V2.md) — finish January, targeted falsification and uncertainty, predecessor attribution, independent review, manuscript synthesis and journal submission. A genuinely forward December test remains optional for a strictly historical claim.
+- **K. Final falsification:** [interim report](research_support/phase_k/REPORT.md) — November-only reduced composition model essentially matches signed-gap full model, and the 28-game strict cutoff discrepancy is internally reconciled. [K2 player-dyad composition uncertainty](https://github.com/IARNOUS/Emergent-Statistical-Structure-and-Competing-Termination-Dynamics-in-Chess/actions/runs/50197589851) running. [Phases L–M](docs/PUBLICATION_PLAN_V2.md) follow.
 
 ## Research archive
 
@@ -27,7 +27,7 @@ See [staged archive](docs/STAGED_ARCHIVE.md), [checkpointing](docs/CHECKPOINTS.m
 
 ## Data and attribution
 
-[Lichess open database](https://database.lichess.org/) (CC0). The supplied predecessor manuscript is not redistributed; bibliographic attribution must be completed before publication. This repository is public. Retrospective held-month evaluation is complete; September player-level dependence and sensitivity diagnostics are complete, but core TV uncertainty and January/forward transfer remain outstanding. No claim of established novelty, causal mechanism or a physical phase transition.
+[Lichess open database](https://database.lichess.org/) (CC0). The supplied predecessor manuscript is not redistributed; bibliographic attribution must be completed before publication. This repository is public. Retrospective held-month evaluation is complete; January historical transfer and September/January outcome-contrast/player sensitivity diagnostics are complete; Phase K directional composition uncertainty replay is underway. TV remains descriptive; calendar-forward validation optional. No claim of established novelty, causal mechanism or a physical phase transition.
 
 ## Documentation and visualization desk
 

@@ -1,0 +1,11 @@
+{
+  "input_histograms_sha256": {
+    "nov": "b30548367b9d3d663d811fab41374769b7bde2051ebb61d756d6b6fd93fe8bd6",
+    "oct": "92f18ffbd83493c5c619f3ceef8e5d610578de41526141d6a2b65a52cea47442",
+    "sep": "3a4cc3410f67d19f6e3ec7f8ec0cbd5821535a014d41a0a2cc56244d9de37bf2",
+    "jan": "87537935e348a11d657c87d3c119e302ffe18debed4e8b81fee5618769826183"
+  },
+  "prediction_content_sha256": "33722c20fbc346033b2c7cf50ea4d746958e558694931bff6b14e0a365e40a02",
+  "smoothing": 0.5,
+  "scope": "retrospective new comparisons on previously observed months; no original gate changes"
+}
