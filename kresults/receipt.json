@@ -1,0 +1,16 @@
+{
+  "raw": 94604722,
+  "selected": 9682111,
+  "players": 1140972,
+  "groups": 49,
+  "missing_day": 0,
+  "reference_histogram_sha256": "87537935e348a11d657c87d3c119e302ffe18debed4e8b81fee5618769826183",
+  "prediction_content_sha256": "33722c20fbc346033b2c7cf50ea4d746958e558694931bff6b14e0a365e40a02",
+  "dyads": 9423615,
+  "within_pair_tv": 0.3707725695868449,
+  "fixed_direction": 0.37029644977049947,
+  "tv_minus_fixed_direction": 0.00047611981634543277,
+  "calendar_days": 31,
+  "supported_calendar_days": 31,
+  "estimand": "fixed November directional contrast; TV descriptive; cross-group dyadic covariance"
+}
