@@ -9,13 +9,60 @@
 #include <limits>
 const vector<string> ctrls={"60+0","180+0","180+2","300+0","600+0","600+5"};
 string tagval(const string& l){auto q=l.find('"'),r=l.rfind('"');return q==string::npos||r<=q?"":l.substr(q+1,r-q-1);}
-uint64_t gid(const string& s){
- const string p="https://lichess.org/";
- if(s.rfind(p,0)!=0||s.size()!=p.size()+8)throw runtime_error("malformed selected site");
- uint64_t n=0;for(char c:s.substr(p.size())){
- int x=c>='0'&&c<='9'?c-'0':c>='A'&&c<='Z'?c-'A'+10:c>='a'&&c<='z'?c-'a'+36:-1;
- if(x<0)throw runtime_error("invalid game id");n=n*62+x;}
+// Lossless exact keys for both archived site formats. The literal /game/
+// route is the conventional alias for the bare eight-character ID.
+// Other four-character namespaces are retained, not discarded or hashed
+// into a shorter identity. Hash collisions are resolved by exact equality.
+struct GameId {
+ uint64_t tail;
+ uint32_t ns;
+ bool operator==(const GameId& other)const{return tail==other.tail&&ns==other.ns;}
+};
+struct GameIdHash {
+ size_t operator()(const GameId& id)const noexcept {
+  uint64_t h=id.tail^(uint64_t(id.ns)*0x9e3779b97f4a7c15ULL);
+  h=(h^(h>>30))*0xbf58476d1ce4e5b9ULL;
+  h=(h^(h>>27))*0x94d049bb133111ebULL;
+  return size_t(h^(h>>31));
+ }
+};
+uint64_t base62(const string& s){
+ uint64_t n=0;
+ for(char c:s){
+  int x=c>='0'&&c<='9'?c-'0':c>='A'&&c<='Z'?c-'A'+10:c>='a'&&c<='z'?c-'a'+36:-1;
+  if(x<0)throw runtime_error("invalid game id");
+  n=n*62+x;
+ }
  return n;
+}
+GameId gid(const string& s){
+ const string p="https://lichess.org/";
+ if(s.rfind(p,0)!=0)throw runtime_error("malformed selected site");
+ string path=s.substr(p.size());
+ if(path.size()==8)return {base62(path),UINT32_MAX};
+ if(path.size()==13&&path[4]=='/'){
+  string ns=path.substr(0,4);
+  uint32_t code=uint32_t(base62(ns));
+  if(ns=="game")code=UINT32_MAX;
+  return {base62(path.substr(5)),code};
+ }
+ throw runtime_error("malformed selected site");
+}
+void test_sites(){
+ const string p="https://lichess.org/";
+ unordered_set<GameId,GameIdHash> ids;
+ if(!ids.insert(gid(p+"Ab01cDe2")).second||
+    ids.insert(gid(p+"game/Ab01cDe2")).second||
+    !ids.insert(gid(p+"aB09/Ab01cDe2")).second||
+    ids.insert(gid(p+"aB09/Ab01cDe2")).second||
+    !ids.insert(gid(p+"aB08/Ab01cDe2")).second||
+    !ids.insert(gid(p+"aB09/ab01cDe2")).second)
+  throw runtime_error("site identity or duplicate test failed");
+ for(const string s:{"https://example.org/Ab01cDe2","https://lichess.org/game/Ab01cD!2","https://lichess.org/game/Ab01cDe2/white","https://lichess.org/aB0/Ab01cDe2"}){
+  bool rejected=false;try{(void)gid(s);}catch(const runtime_error&){rejected=true;}
+  if(!rejected)throw runtime_error("malformed site accepted");
+ }
+ cerr<<"Exact site identity tests: PASS\n";
 }
 // Fixed FNV-1a then SplitMix avalanche; hash only for diagnostic disjoint halves.
 unsigned half(const string& name){
@@ -28,10 +75,11 @@ struct Rec{uint32_t a,b;uint16_t cell;uint8_t y,pad;};
 static_assert(sizeof(Rec)==12,"binary file layout mismatch");
 int main(int argc,char**argv){
  ios::sync_with_stdio(false);cin.tie(nullptr);
+ if(argc==2&&string(argv[1])=="--test-site-ids"){test_sites();return 0;}
  if(argc!=2)throw runtime_error("usage: gradient_extract EPHEMERAL_DIR");
  string dir=argv[1];ofstream out[6];
  for(int i=0;i<6;++i){out[i].open(dir+"/control-"+to_string(i)+".bin",ios::binary);if(!out[i])throw runtime_error("cannot open");}
- unordered_map<string,uint32_t> players;unordered_set<uint64_t> seen;
+ unordered_map<string,uint32_t> players;unordered_set<GameId,GameIdHash> seen;
  auto code=[&](const string& s){if(players.size()>=UINT32_MAX-1)throw runtime_error("too many players");return players.emplace(s,uint32_t(players.size()+1)).first->second;};
  // Separate descriptive player-half checks for board-odds fit; same event eligibility and all-duration denominators.
  static ll denom[6][8][8][2]={},counts[6][8][8][2][10][2]={};
@@ -55,7 +103,7 @@ int main(int argc,char**argv){
   int j=t>=11&&t<=20?0:t>=41&&t<=50?1:-1;if(j<0)return;
   int causeid=board>=0?0:cause=="clock"?1:-1;if(causeid<0)return;
   if(!g.ended){cerr<<"Selected record without final result token at raw game "<<raw<<", selected prior="<<selected<<", plies="<<g.plies<<"\n";throw runtime_error("unfinished selected game");}
-  uint64_t id;
+  GameId id;
   try{id=gid(site);}catch(const exception&){cerr<<"Invalid selected site at raw game "<<raw<<", selected prior="<<selected<<"\n";throw;}
   if(!seen.insert(id).second){cerr<<"Duplicate at raw game "<<raw<<", selected prior="<<selected<<"\n";throw runtime_error("duplicated selected game");}
   int k=(((band-800)/200*8+gap)*2+j)*2+causeid;

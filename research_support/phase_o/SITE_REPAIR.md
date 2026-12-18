@@ -1,0 +1,6 @@
+# Phase O October/November parser repair
+Both failed replays stopped at their first qualifying selected games: October raw record 2 and November raw record 26. The 20,000-record format probes per month (workflow 50330344148) confirmed all sampled site URLs have four-character and eight-character path components. The original extractor accepted only eight-character paths.
+
+The repair represents identifiers by an exact (namespace, suffix) pair without truncation or lossy equality; the literal /game/ route and single-segment IDs use a common canonical key. Other four-character prefixes remain part of the key. The full workflow first runs an exact selected-cell histogram reconciliation on 20,000 complete records per month from checksum-verified staged compressed chunks, tests exact identity, and verifies that doubling the raw sample triggers duplicate rejection.
+
+The full replay starts only if both samples pass; the complete compressed SHA-256, expected raw game count, frozen coefficients and count-level reconciliation with the complete original histogram remain mandatory. `tee --output-error=exit` ends the stream on pipeline failure rather than continuing to consume archived chunks. No new model, cohort, threshold, or inferential rule is introduced. Raw player identifiers and individual games remain runner-local and are never uploaded.

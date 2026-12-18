@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
+ulimit -c 0
 m="${1:?nov,oct,sep,jan}"
 P=research_support/phase_o
 work=$(mktemp -d)
@@ -36,10 +37,11 @@ p=json.load(open(sys.argv[1]));assert p['url'].endswith('_'+sys.argv[2].replace(
 PY
 python "$P/gradient_audit.py" test | tee oresults/synthetic_test.txt
 g++ -std=c++17 -O3 "$P/gradient_extract.cpp" -o build/gradient_extract
+build/gradient_extract --test-site-ids
 mkfifo "$work/hash"
 sha256sum < "$work/hash" > "$work/compressed.sha256" &
 hashpid=$!
-python src/range_archive.py stream --plan "$work/plan/archive_plan.json" --repo "$GITHUB_REPOSITORY" --runs "$run" | tee "$work/hash" | zstd -dc | build/gradient_extract "$work/players" 2>"$work/scan.log"
+python src/range_archive.py stream --plan "$work/plan/archive_plan.json" --repo "$GITHUB_REPOSITORY" --runs "$run" | tee --output-error=exit "$work/hash" | zstd -dc | build/gradient_extract "$work/players" 2>"$work/scan.log"
 wait "$hashpid"
 tail -n 5 "$work/scan.log"
 [[ "$(cut -d' ' -f1 "$work/compressed.sha256")" == "$digest" ]]
