@@ -1,0 +1,39 @@
+{
+  "archive": "2025-09",
+  "raw_games": 87049890,
+  "analysis_order": "held-out historical archive; not forward-in-time prediction",
+  "author_confirmed_uninspected": true,
+  "development_raw_games": 374763205,
+  "combined_raw_games": 461813095,
+  "target_refitting": false,
+  "raw_count_reconciled": true,
+  "board_status": "pass",
+  "gradient_status": "pass",
+  "fixed_sensitivity_complete": true,
+  "joint_gate": true,
+  "joint_reporting_ready": true,
+  "board": {
+    "hist_sha256": "748792754908291523d56154471ec855d68b1e48c27b9b4f540f761ab1d8190c",
+    "shared_sha256": "57e6440c10036434095d1d24ec11c2aad0a9834c7f56f73bc0b49542d329f107",
+    "local_sha256": "a65a91d4b4b2bfbd87fe3d62897c39acf56f9c050340b4042a6477170f7beb60",
+    "group_count": 42,
+    "all_control_count": 6,
+    "shared_tv": 0.028312187073281817,
+    "local_tv": 0.023374536520853802,
+    "sharing_cost": 0.004937650552428017,
+    "controls_improved": 6,
+    "board_gate": true
+  },
+  "gradient": {
+    "raw": 87049890,
+    "selected": 15620421,
+    "players": 1173128,
+    "dyads": 15013952,
+    "same_half_games": 27643754,
+    "matched_exact_histogram": true,
+    "hist_sha256": "748792754908291523d56154471ec855d68b1e48c27b9b4f540f761ab1d8190c",
+    "coefficients_sha256": "ba7a3cf028622f6877e16e4db0e946b93a791966f11cf11b62adee8d6bdfbc2b",
+    "pooled_covariance_status": "computed",
+    "gradient_gate": true
+  }
+}

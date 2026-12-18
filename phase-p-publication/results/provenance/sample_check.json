@@ -1,0 +1,12 @@
+{
+  "archive_month": "2025-09",
+  "complete_sample_games": 20000,
+  "selected": 3543,
+  "site_formats": {
+    "bare_eight": 20000
+  },
+  "other_namespace_distinct_count": 0,
+  "exact_histogram_matched": true,
+  "duplicate_replay_rejected": true,
+  "source_chunk_verified": true
+}
