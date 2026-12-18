@@ -1,0 +1,73 @@
+name: Phase P publication report (aggregate only)
+on:
+  workflow_run:
+    workflows: ["Phase P untouched September 2025 archive validation"]
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: "Successful run of the frozen Phase P workflow"
+        required: true
+        default: '50358066170'
+permissions:
+  actions: read
+  contents: write
+jobs:
+  archive:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      SOURCE_RUN: ${{ github.event.workflow_run.id || inputs.run_id }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify source workflow identity and frozen commit
+        run: |
+          set -euo pipefail
+          [[ "$SOURCE_RUN" =~ ^[0-9]+$ ]]
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$SOURCE_RUN" > /tmp/phase-p-run.json
+          python - <<'PY'
+          import json,os
+          d=json.load(open('/tmp/phase-p-run.json'))
+          assert d['head_sha']=='8d3cb7e3e00b9a4bba58abb3a751979fc91b2140',d['head_sha']
+          assert d['status']=='completed' and d['conclusion']=='success'
+          assert d['path']=='.github/workflows/phase-p-september-2025.yml'
+          assert d['head_repository']['full_name']==os.environ['GITHUB_REPOSITORY']
+          with open(os.environ['GITHUB_ENV'],'a') as f:
+              print('SOURCE_ATTEMPT='+str(d['run_attempt']),file=f)
+          PY
+      - name: Download checked aggregate results (no player records)
+        run: |
+          gh run download "$SOURCE_RUN" --name "phase-p-2025-09-$SOURCE_RUN-$SOURCE_ATTEMPT" --dir /tmp/phase-p-aggregate
+      - run: pip install numpy pandas matplotlib
+      - name: Verify provenance, generate figures and complete report without refitting
+        run: |
+          python research_support/phase_p/finalize.py /tmp/phase-p-aggregate phase-p-publication "$SOURCE_RUN"
+          cat phase-p-publication/REPORT.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: phase-p-publication-${{ env.SOURCE_RUN }}-${{ env.SOURCE_ATTEMPT }}
+          path: phase-p-publication/
+          retention-days: 90
+          if-no-files-found: error
+      - name: Permanently preserve aggregate publication package on separate branch
+        run: |
+          set -euo pipefail
+          branch="phase-p-2025-09-$SOURCE_RUN-$SOURCE_ATTEMPT-results"
+          if git ls-remote --exit-code --heads origin "$branch" >/dev/null 2>&1; then
+            echo "Existing immutable result branch retained: $branch"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$branch"
+          git add phase-p-publication/
+          git commit -m "Preserve Phase P held-out aggregate evaluation and publication figures"
+          git push origin "HEAD:refs/heads/$branch"
+          echo "Result branch: https://github.com/$GITHUB_REPOSITORY/tree/$branch/phase-p-publication" >> "$GITHUB_STEP_SUMMARY"
