@@ -1,17 +1,19 @@
 # Emergent Statistical Structure in Human Competition: Evidence from Large-Scale Chess Data
 
-An empirical complexity-science investigation of population-level rating response, duration and competing termination categories in online chess. Independent replication and extension using the Lichess open database.
+An empirical complexity-science investigation of population-level rating response, duration and competing termination categories in online chess. Large-scale analysis, reproducibility checks and model development using the Lichess open database.
 
-## Research status — December 17, 2026
+## Research status — December 18, 2026
 
 - **A. Replication:** November extraction and central descriptive/fit replication complete (95,146,393 raw games; a 28-game strict-vs-half-open cutoff difference internally reconciled in Phase K).
 - **B. Model development:** discovery model A selected; alternatives and negative results preserved.
 - **C. Held-month evaluation:** October passed all six primary gates, but failed a secondary directional forecast. Model B was frozen on November/October before September extraction. Locked September joint and interval scores are complete; B has the lowest native joint log loss, while empirical shrinkage has lower interval MAE. See the [September result](https://github.com/IARNOUS/Emergent-Statistical-Structure-and-Competing-Termination-Dynamics-in-Chess/tree/7206b5147b391dbb0200894fb7d1a239b1399757).
 - **D–H. Manuscript and follow-up:** three monthly archives represent 280,158,483 raw rated games and a fixed-support modeling cohort of 207,976,078 games. Post-lock diagnostics characterize termination composition, conditional rating response, duration information, shape restrictions, and strong empirical baselines; they are not fresh confirmatory tests.
 - **I. Aggregation transfer:** November-only support (251 mirrored gap pairs, 49 control/rating groups, six controls); early-to-late ending-category TV is roughly 0.366, versus 0.007–0.010 at the same duration across months. Frozen composition predicts aggregate pair contrasts better than zero change overall; time-varying within-category response improves proper winner probability scores. [Phase I report](research_support/phase_i/REPORT.md) and [prospective December lock](research_support/phase_i/FORWARD_LOCK.md). These new comparisons are retrospective on September/October. No prior freeze changed.
-- **J. January historical holdout and player reliability:** [completed](research_support/phase_j/JANUARY_REPORT.md); A/B/I frozen criteria pass, Phase J player sensitivity complete in September and January. Four months 374,763,205 raw and 277,663,902 fixed-support modeled. December remains optional prospective.
+- **J. January historical holdout and player reliability:** [completed](research_support/phase_j/JANUARY_REPORT.md); A/B/I frozen criteria pass, Phase J player sensitivity complete in September and January. Four months 374,763,205 raw and 277,663,902 fixed-support modeled. December is the locked archive-release evaluation for the later Phase N/O direction.
 - **Current draft:** [complexity-science manuscript](manuscript/PART_D_WORKING_DRAFT.md), [technical supplement](manuscript/TECHNICAL_SUPPLEMENT.md), and [Phase H diagnostic report](research_support/phase_h/REPORT.md). No frozen model, forecast, support or gate changed.
 - **K. Final falsification:** [completed report](research_support/phase_k/REPORT.md) — reduced composition model essentially matches signed-gap full model, all four-month directional points verified, both full dyadic uncertainty replays complete, 28-game strict cutoff discrepancy internally reconciled. [Phase L manuscript and independent review](docs/PUBLICATION_PLAN_V2.md) next.
+
+- **O. Skill-dependent organization:** [completed dependence audit](research_support/phase_o/COMPLETION_REPORT.md): 67,251,306 selected gradient games across the four historical archives; all four paired pooled gradient gates pass, with 47/48 control/channel expected point-estimate signs. [Frozen December acceptance lock](research_support/phase_o/frozen/DECEMBER_ACCEPTANCE_LOCK.md) remains unchanged; independent archive-release evaluation is pending.
 
 ## Research archive
 
@@ -27,7 +29,7 @@ See [staged archive](docs/STAGED_ARCHIVE.md), [checkpointing](docs/CHECKPOINTS.m
 
 ## Data and attribution
 
-[Lichess open database](https://database.lichess.org/) (CC0). The supplied predecessor manuscript is not redistributed; bibliographic attribution must be completed before publication. This repository is public. Retrospective held-month evaluation is complete; January historical transfer and September/January outcome-contrast/player sensitivity diagnostics are complete; Phase K directional composition uncertainty replay is complete in September and January. TV remains descriptive; calendar-forward validation optional. No claim of established novelty, causal mechanism or a physical phase transition.
+[Lichess open database](https://database.lichess.org/) (CC0). This repository is public. Retrospective held-month evaluation is complete; January historical transfer and September/January outcome-contrast/player sensitivity diagnostics are complete; Phase K directional composition uncertainty replay is complete in September and January. TV remains descriptive; locked December archive-release evaluation is pending for the Phase N/O direction. No claim of established novelty, causal mechanism or a physical phase transition.
 
 ## Documentation and visualization desk
 
