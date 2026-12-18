@@ -1,0 +1,33 @@
+name: Phase O identifier format probe
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/phase-o-site-probe.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  probe:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - month: '10'
+            run: '49744959442'
+          - month: '11'
+            run: '49701536198'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify first archived chunk and inspect 20000 records
+        run: python research_support/phase_o/probe_site.py "${{ matrix.run }}" "${{ matrix.month }}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: phase-o-site-probe-${{ matrix.month }}
+          path: probe/site_probe.json
+          retention-days: 30
+          if-no-files-found: error
