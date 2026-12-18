@@ -1,0 +1,1 @@
+{"synthetic_exact_cross_group_covariance": "pass", "simulations": 300, "truth": 0.3, "mean": 0.30132916666666665, "empirical_variance": 0.00011948430532329976, "mean_dyadic_variance": 0.00011358488872583337, "normal_interval_coverage": 0.9466666666666667, "negative_variances": 0}
